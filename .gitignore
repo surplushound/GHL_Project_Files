@@ -205,6 +205,7 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+<<<<<<< HEAD
 
 *.har
 *.htm
@@ -214,3 +215,5 @@ __marimo__/
 *token*
 *API*
 node_modules/
+=======
+>>>>>>> f686e6406764a9b7c818dfcd95b572b6fb1009cb
