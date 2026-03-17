@@ -205,9 +205,10 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
-<<<<<<< HEAD
-<<<<<<< HEAD
 
+# --- CUSTOM IGNORE ---
+
+GHL Project Files/
 *.har
 *.htm
 *.html
@@ -216,7 +217,16 @@ __marimo__/
 *token*
 *API*
 node_modules/
-=======
->>>>>>> f686e6406764a9b7c818dfcd95b572b6fb1009cb
-=======
->>>>>>> 5a82614bc680f8dd2c28ea63c4b1085ab368a648
+opencode_context.md
+
+# Ignore heavy local project folders
+GHL_Project_Files/
+GHL Project Files/
+
+# Large / raw data
+*.har
+*.html
+*.htm
+
+# Temp / context
+opencode_context.md
