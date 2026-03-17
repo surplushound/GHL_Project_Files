@@ -1,0 +1,89 @@
+{
+  "name": "Brevard Scraper v36 - Firecrawl Node JS",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [-800, 300],
+      "id": "manual-v36",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": true,
+            "timeout": 180000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "firecrawl-v36",
+      "name": "Firecrawl"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $json.data || {};\nconst md = data.markdown || data.text || '';\nif (md.length < 50) throw new Error('No data');\nconst p = `Extract:\\n${md.substring(0,8000)}\\nFind ACTIVE surplus >= $25k. Output: {\"found\":true,\"cases\":[{\"Case_Number\":\"\",\"Owner_Name\":\"\",\"Site_Address\":\"\",\"surplus_amount\":\"\",\"Status\":\"\"}]}`;\nreturn { message: p, model: \"grok-3-fast\" };",
+        "functionName": "prep"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep-v36",
+      "name": "Prep"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "body": {"message": "={{$json.message}}", "model": "grok-3-fast"},
+        "options": {"timeout": 90000}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok-v36",
+      "name": "Grok"
+    },
+    {
+      "parameters": {
+        "jsCode": "let p; try { const m = $json.response.match(/{[\\s\\S]*}/); p=JSON.parse(m[0]); } catch(e){p={found:false,cases:[]};}\nif(!p.found||!p.cases?.length)return[{json:{cases:[],found:false}}];\nreturn p.cases.map(c=>({json:{...c,found:true}}));",
+        "functionName": "parse"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse-v36",
+      "name": "Parse"
+    },
+    {
+      "parameters": {
+        "conditions": {"boolean": [{"value1":"={{$json.found===false}}","operation":"isTrue"}]}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if-v36",
+      "name": "Check"
+    },
+    {"parameters": {"jsCode": "return[{json:{content:'# No Cases'}}];"},"type":"n8n-nodes-base.code","typeVersion":2,"position":[400,150],"id":"none-v36","name":"None"},
+    {"parameters": {"jsCode":"let md=`# Brevard\\n\\n`;items.forEach(x=>md+=`|${x.json.Case_Number||''}|${x.json.Owner_Name||''}|${x.json.Site_Address||''}|${x.json.surplus_amount||''}|${x.json.Status||''}|\\n`);return[{json:{content:md}}];","functionName":"toMd"},"type":"n8n-nodes-base.code","typeVersion":2,"position":[400,400],"id":"md-v36","name":"MD"},
+    {"parameters":{"fileName":"C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md","options":{"overwrite":true}},"type":"n8n-nodes-base.writeBinaryFile","typeVersion":1,"position":[600,400],"id":"write-v36","name":"Write"}
+  ],
+  "connections": {
+    "When clicking 'Execute'":{"main":[[{"node":"Firecrawl","type":"main","index":0}]]},
+    "Firecrawl":{"main":[[{"node":"Prep","type":"main","index":0}]]},
+    "Prep":{"main":[[{"node":"Grok","type":"main","index":0}]]},
+    "Grok":{"main":[[{"node":"Parse","type":"main","index":0}]]},
+    "Parse":{"main":[[{"node":"Check","type":"main","index":0}]]},
+    "Check":{"main":[[{"node":"None","type":"main","index":0}],[{"node":"MD","type":"main","index":0}]]},
+    "None":{"main":[[{"node":"Write","type":"main","index":0}]]},
+    "MD":{"main":[[{"node":"Write","type":"main","index":0}]]}
+  }
+}

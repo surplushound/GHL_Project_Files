@@ -1,0 +1,163 @@
+{
+  "name": "Brevard Scraper v19 - Excel",
+  "nodes": [
+    {
+      "parameters": {
+        "availableInChat": true,
+        "agentName": "Brevard Surplus Scraper v19",
+        "options": {
+          "allowFileUploads": false,
+          "welcomeMessage": "🔒 Brevard Scraper - Click to run"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [-928, -48],
+      "id": "chat-trigger",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput || \"Scrape surplus cases\" }}",
+        "options": {
+          "systemMessage": "You are a Brevard County surplus case extraction agent.\n\n**STEP 1:** Use Firecrawl to scrape https://brevard.realtdm.com/public/cases/list with:\n- Sale Date: 02/19/2026\n- Balance Type: Surplus Without Claims\n\n**STEP 2:** Extract cases with:\n- Status: ACTIVE\n- Surplus >= $25,000\n- Owner: Individual (not LLC, INC, etc.)\n\n**STEP 3:** Output JSON:\n{\n  \"Case Number\": \"\",\n  \"Parcel Number\": \"\",\n  \"Case Parties\": \"\",\n  \"Property Address\": \"\",\n  \"Surplus Remaining\": \"\"\n}\n\nIf none: {\"found\":false}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [-400, -80],
+      "id": "ai-agent",
+      "name": "AI_Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [-400, 49],
+      "id": "memory",
+      "name": "Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list"
+        },
+        "builtInTools": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [-528, 210],
+      "id": "openai",
+      "name": "OpenAI"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": false,
+            "actions": [
+              { "type": "wait", "milliseconds": 8000 },
+              { "type": "click", "selector": ".btn-hide-disclaimer", "optional": true },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "02/19/2026" },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/19/2026" },
+              { "type": "select", "selector": "#filterBalanceType", "value": "surplus" },
+              { "type": "wait", "milliseconds": 1000 },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 15000 },
+              { "type": "scroll", "direction": "down", "amount": 500 },
+              { "type": "wait", "milliseconds": 3000 }
+            ],
+            "mobile": false,
+            "waitFor": 15000,
+            "timeout": 300000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [160, 240],
+      "id": "firecrawl",
+      "name": "Firecrawl"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.output || '';\nlet p;\ntry { p = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch(e) { p = {found:false}; }\nif (!p.found) return [{json:{found:false}}];\nreturn [{json:{...p,found:true}}];",
+        "functionName": "parse"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-80, -80],
+      "id": "parse",
+      "name": "Parse JSON"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{"value1":"={{$json.found}}","operation":"isTrue"}]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [120, -80],
+      "id": "if",
+      "name": "IF Found"
+    },
+    {
+      "parameters": {
+        "filePath": "D:\\share\\.vscode\\Brevard_With_Eval_Results.xlsx",
+        "operation": "read",
+        "sheetName": "Sheet1",
+        "options": {"firstRowAsHeader": true}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [320, -80],
+      "id": "excel-read",
+      "name": "Read Excel"
+    },
+    {
+      "parameters": {
+        "jsCode": "const newData = items[0].json;\nconst existing = items[1]?.json?.data || [];\nconst all = [...existing, newData];\nreturn all.map(r => ({json:r}));",
+        "functionName": "combine"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, -80],
+      "id": "combine",
+      "name": "Combine"
+    },
+    {
+      "parameters": {
+        "filePath": "D:\\share\\.vscode\\Brevard_With_Eval_Results.xlsx",
+        "operation": "write",
+        "sheetName": "Sheet1",
+        "options": {"firstRowAsHeader": true}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [720, -80],
+      "id": "excel-write",
+      "name": "Write Excel"
+    }
+  ],
+  "connections": {
+    "When chat message received": {"main": [[{"node":"AI_Agent","type":"main","index":0}]]},
+    "Memory": {"ai_memory": [[{"node":"AI_Agent","type":"ai_memory","index":0}]]},
+    "Firecrawl": {"ai_tool": [[{"node":"AI_Agent","type":"ai_tool","index":0}]]},
+    "OpenAI": {"ai_languageModel": [[{"node":"AI_Agent","type":"ai_languageModel","index":0}]]},
+    "AI_Agent": {"main": [[{"node":"Parse JSON","type":"main","index":0}]]},
+    "Parse JSON": {"main": [[{"node":"IF Found","type":"main","index":0}]]},
+    "IF Found": {"main": [[], [{"node":"Read Excel","type":"main","index":0}]]},
+    "Read Excel": {"main": [[{"node":"Combine","type":"main","index":0}]]},
+    "Combine": {"main": [[{"node":"Write Excel","type":"main","index":0}]]}
+  }
+}

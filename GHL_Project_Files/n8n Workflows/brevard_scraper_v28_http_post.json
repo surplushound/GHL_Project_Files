@@ -1,0 +1,142 @@
+{
+  "name": "Brevard Scraper v28 - HTTP POST",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-800, 300],
+      "id": "manual-v28",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"filterPageNumber\": 1,\n  \"filterCasesPerPage\": 50,\n  \"filterFiltered\": 1,\n  \"sectionRouteCode\": \"\",\n  \"isPublic\": 1,\n  \"filterCaseStatus\": \"1072,1099,1100,1077,1079,1078,1074,1073,1080,1095,1094\",\n  \"filterPartyName\": \"\",\n  \"filterCaseNumber\": \"\",\n  \"filterParcelNumber\": \"\",\n  \"filterAppNumber\": \"\",\n  \"filterCertNumber\": \"\",\n  \"filterPropAddress\": \"\",\n  \"filterSaleDateStop\": \"02/19/2026\",\n  \"filterSaleDateStart\": \"02/19/2026\",\n  \"filterBalanceType\": \"surplus\"\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-600, 300],
+      "id": "http-v28",
+      "name": "HTTP POST to Brevard"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract HTML from response\nconst html = $json.data || $json || '';\n\nconsole.log('HTML length:', html.length);\n\nif (html.length < 100) {\n  throw new Error('HTTP returned empty data');\n}\n\nconst prompt = `Extract ALL Brevard surplus cases from this HTML page:\n\n${html.substring(0, 15000)}\n\nFind table rows with case data. Extract for each case:\n- Case Number\n- Owner Name  \n- Status\n- Surplus Amount\n\nOutput JSON:\n{\n  \"found\": true,\n  \"cases\": [\n    {\"Case_Number\":\"\",\"Owner_Name\":\"\",\"Site_Address\":\"\",\"surplus_amount\":\"\",\"Status\":\"\"}\n  ]\n}\nIf none: {\"found\":false,\"cases\":[]}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "prepGrok"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep-v28",
+      "name": "Prepare Grok"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message, model: $json.model }) }}",
+        "options": { "timeout": 90000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok-v28",
+      "name": "Grok (FREE)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Grok response\nconst raw = $json.response ?? '';\nlet parsed;\ntry {\n  const jsonMatch = raw.match(/```json\\n?([\\s\\S]*?)\\n?```/) || raw.match(/{[\\s\\S]*}/);\n  parsed = JSON.parse(jsonMatch ? jsonMatch[1] || jsonMatch[0] : raw);\n} catch (e) {\n  parsed = { found: false, cases: [] };\n}\n\nif (!parsed.found || !parsed.cases?.length) {\n  return [{ json: { cases: [], found: false } }];\n}\n\nreturn parsed.cases.map(c => ({ json: { ...c, found: true } }));",
+        "functionName": "parseGrok"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse-v28",
+      "name": "Parse Cases"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            { "value1": "={{ $json.found === false }}", "operation": "isTrue" }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if-v28",
+      "name": "Check Found"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { content: '# No Cases\\nNo qualifying cases found.' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 150],
+      "id": "none-v28",
+      "name": "No Cases"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cases = items.map(i => i.json);\nconst date = new Date().toISOString().split('T')[0];\nlet md = `# Brevard Surplus Cases\\n\\n**Date:** 02/19/2026\\n**Total:** ${cases.length}\\n\\n| Case # | Owner | Address | Surplus | Status |\\n|--------|-------|---------|---------|--------|\\n`;\ncases.forEach(c => {\n  md += `| ${c.Case_Number||''} | ${c.Owner_Name||''} | ${c.Site_Address||''} | ${c.surplus_amount||''} | ${c.Status||''} |\\n`;\n});\nreturn [{ json: { content: md } }];",
+        "functionName": "toMarkdown"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 400],
+      "id": "markdown-v28",
+      "name": "Convert to Markdown"
+    },
+    {
+      "parameters": {
+        "fileName": "C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md",
+        "options": { "overwrite": true }
+      },
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [600, 400],
+      "id": "write-v28",
+      "name": "Write Markdown"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {
+      "main": [[{ "node": "HTTP POST to Brevard", "type": "main", "index": 0 }]]
+    },
+    "HTTP POST to Brevard": {
+      "main": [[{ "node": "Prepare Grok", "type": "main", "index": 0 }]]
+    },
+    "Prepare Grok": {
+      "main": [[{ "node": "Grok (FREE)", "type": "main", "index": 0 }]]
+    },
+    "Grok (FREE)": {
+      "main": [[{ "node": "Parse Cases", "type": "main", "index": 0 }]]
+    },
+    "Parse Cases": {
+      "main": [[{ "node": "Check Found", "type": "main", "index": 0 }]]
+    },
+    "Check Found": {
+      "main": [
+        [{ "node": "No Cases", "type": "main", "index": 0 }],
+        [{ "node": "Convert to Markdown", "type": "main", "index": 0 }]
+      ]
+    },
+    "No Cases": {
+      "main": [[{ "node": "Write Markdown", "type": "main", "index": 0 }]]
+    },
+    "Convert to Markdown": {
+      "main": [[{ "node": "Write Markdown", "type": "main", "index": 0 }]]
+    }
+  }
+}

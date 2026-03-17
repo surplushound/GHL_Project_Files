@@ -1,0 +1,285 @@
+{
+  "name": "Brevard Scraper v20 - ALL Cases",
+  "nodes": [
+    {
+      "parameters": {
+        "availableInChat": true,
+        "agentName": "Brevard Surplus Scraper v20",
+        "options": {
+          "allowFileUploads": false,
+          "welcomeMessage": "🔒 Brevard Scraper v20 - FULLY AUTOMATED\n\nThis version extracts ALL qualifying surplus cases:\n1. Navigate to Brevard cases page\n2. Set date filters\n3. Select 'Surplus' balance type\n4. Extract ALL qualifying cases (not just first)\n\n**No manual cookies required!** ✅",
+          "promptStarters": {
+            "values": [
+              {
+                "label": "▶️ Run Automated Scraper - ALL Cases",
+                "prompt": "Scrape ALL surplus cases from Brevard County. Extract every qualifying case."
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [-928, -48],
+      "id": "chat-trigger-v20",
+      "name": "When chat message received",
+      "webhookId": "v20-brevard-all-cases"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput || \"Scrape all surplus cases now\" }}",
+        "options": {
+          "systemMessage": "You are a Brevard County surplus case extraction agent using browser automation.\n\n**STEP 1:** Call the 'Brevard Firecrawl Scraper' tool with URL: https://brevard.realtdm.com/public/cases/list\n\nThis tool will automatically:\n- Navigate to the page\n- Wait for form to load\n- Set sale date start to 12/02/2025\n- Set sale date stop to 02/08/2026\n- Select 'Surplus' from balance type dropdown\n- Click submit button\n- Wait for results\n- Scrape the page content\n\n**STEP 2:** Parse the returned markdown/HTML for case data. Look for:\n- Case Number (e.g., 250XXX)\n- Owner Name\n- Case Status\n- Surplus Amount (dollar amounts)\n- Property Address\n- Parcel Number\n\n**STEP 3:** Find ALL cases matching ALL criteria:\n- Status contains 'ACTIVE'\n- Surplus >= $25,000\n- Owner is an INDIVIDUAL (REJECT if name contains: LLC, INC, CORP, TRUST, BANK, EQUITY, CAPITAL, COUNTY, CITY, STATE, FEDERAL)\n\n**STEP 4:** Extract ALL qualifying cases and output as JSON ARRAY:\n\n{\n  \"found\": true,\n  \"cases\": [\n    {\n      \"Case_Number\": \"\",\n      \"Case_ID\": \"\",\n      \"Owner_Name\": \"\",\n      \"Property_ID\": \"\",\n      \"Site_Address\": \"\",\n      \"parcel_number\": \"\",\n      \"owners_address\": \"\",\n      \"surplus_amount\": \"\"\n    },\n    {...additional cases...}\n  ]\n}\n\nIf NO qualifying cases found, respond with: {\"found\":false,\"cases\":[]}\n\n**IMPORTANT:** Extract ALL cases, not just the first one!"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [-400, -80],
+      "id": "ai-agent-v20",
+      "name": "AI_Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [-400, 49],
+      "id": "memory-v20",
+      "name": "Simple Memory",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Browser-based scraper for Brevard County surplus cases.",
+        "operation": "scrape",
+        "url": "={{ $fromAI('url', 'https://brevard.realtdm.com/public/cases/list', 'string') }}",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": false,
+            "actions": [
+              { "type": "wait", "milliseconds": 3000 },
+              { "type": "scroll", "direction": "down", "amount": 200 },
+              { "type": "wait", "milliseconds": 1000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "12/02/2025" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/08/2026" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": "#filterBalanceType" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": "#filterBalanceType option[value='surplus']" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 10000 },
+              { "type": "scroll", "direction": "down", "amount": 500 },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "screenshot" }
+            ],
+            "mobile": false,
+            "waitFor": 10000,
+            "timeout": 120000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [160, 240],
+      "id": "firecrawl-v20",
+      "name": "Brevard Firecrawl Scraper"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [-528, 210],
+      "id": "openai-model-v20",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the AI Agent's JSON output - handles array of cases\nconst raw = $json.output ?? $json.text ?? $json.response ?? '';\nlet parsed;\n\ntry {\n  parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;\n} catch (e) {\n  throw new Error(`AI Agent did not return valid JSON. Raw output: ${raw.substring(0, 500)}`);\n}\n\n// If found is false or no cases, return empty\nif (!parsed.found || !parsed.cases || parsed.cases.length === 0) {\n  return [{ json: { cases: [], found: false } }];\n}\n\n// Return each case as separate item for looping\nreturn parsed.cases.map(c => ({ json: { ...c, found: true } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-80, -80],
+      "id": "parse-cases-v20",
+      "name": "Parse ALL Cases"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.found === false }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [120, -80],
+      "id": "if-found-v20",
+      "name": "IF No Cases Found"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Log that no cases were found\nreturn [{ json: { message: 'No qualifying cases found', status: 'skipped' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [320, -80],
+      "id": "log-no-cases-v20",
+      "name": "Log No Cases"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": "1y07nKOX5CU4KNg6RSwrjuQsbVAcRNLVhB0f5ImiNTSM",
+        "sheetName": "Brevard_With_Eval_Results",
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Case_Number": "={{ $json.Case_Number || '' }}",
+            "Case_ID": "={{ $json.Case_ID || '' }}",
+            "Owner_Name": "={{ $json.Owner_Name || '' }}",
+            "Property_ID": "={{ $json.Property_ID || '' }}",
+            "Site_Address": "={{ $json.Site_Address || '' }}",
+            "parcel_number": "={{ $json.parcel_number || '' }}",
+            "owners_address": "={{ $json.owners_address || '' }}",
+            "surplus_amount": "={{ $json.surplus_amount || '' }}",
+            "scrape_date": "={{ $now.toISO() }}",
+            "source": "brevard_realtdm_v20"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [320, 80],
+      "id": "gsheets-append-v20",
+      "name": "Google Sheets - Append ALL Rows"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Count results\nconst count = items.length;\nreturn [{ json: { \n  message: `Successfully scraped ${count} cases`, \n  total_cases: count,\n  status: 'success' \n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 80],
+      "id": "log-success-v20",
+      "name": "Log Success Summary"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI_Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI_Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brevard Firecrawl Scraper": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI_Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI_Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI_Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse ALL Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse ALL Cases": {
+      "main": [
+        [
+          {
+            "node": "IF No Cases Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF No Cases Found": {
+      "main": [
+        [
+          {
+            "node": "Log No Cases",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets - Append ALL Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets - Append ALL Rows": {
+      "main": [
+        [
+          {
+            "node": "Log Success Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

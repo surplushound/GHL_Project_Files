@@ -1,0 +1,128 @@
+{
+  "name": "RealTDM_Ingest_to_GHL",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Load JSON File",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "fileSelector": "*.json"
+      }
+    },
+    {
+      "id": "3",
+      "name": "CSV Fallback",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [
+        750,
+        300
+      ],
+      "parameters": {
+        "fileSelector": "*.csv"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Extract Cases",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        300
+      ],
+      "parameters": {
+        "functionCode": "return items[0].json.cases ? items[0].json.cases.map(c => ({json: c})) : [];"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Normalize Case",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        300
+      ],
+      "parameters": {
+        "functionCode": "items.forEach(i => { i.json.owner_name = i.json.owner_name?.trim(); }); return items;"
+      }
+    },
+    {
+      "id": "6",
+      "name": "Search Contact (GHL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1500,
+        300
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/",
+        "method": "GET",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "7",
+      "name": "Create Contact (GHL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1750,
+        200
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/",
+        "method": "POST",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "8",
+      "name": "Update Contact (GHL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1750,
+        400
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/",
+        "method": "PUT",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "9",
+      "name": "Create/Update Opportunity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        300
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/opportunities/",
+        "method": "POST",
+        "authentication": "predefinedCredentialType"
+      }
+    }
+  ],
+  "connections": {}
+}

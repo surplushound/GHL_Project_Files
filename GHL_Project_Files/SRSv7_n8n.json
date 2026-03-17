@@ -1,0 +1,124 @@
+{
+    "name": "SRSv7_Automation_Blueprint",
+    "nodes": [
+        {
+            "id": "webhook_intake",
+            "type": "webhook",
+            "name": "SRS Intake Webhook",
+            "outputs": [
+                "case_intake_payload"
+            ]
+        },
+        {
+            "id": "osint_processor",
+            "type": "function",
+            "name": "OSINT Processing",
+            "inputs": [
+                "case_intake_payload"
+            ],
+            "outputs": [
+                "osint_out"
+            ],
+            "operations": [
+                "extract signals",
+                "score confidence",
+                "generate osint_flag"
+            ]
+        },
+        {
+            "id": "tdm_processor",
+            "type": "function",
+            "name": "RealTDM Processing",
+            "inputs": [
+                "osint_out"
+            ],
+            "outputs": [
+                "tdm_out"
+            ],
+            "operations": [
+                "apply modifiers",
+                "calculate TDM score",
+                "normalize score"
+            ]
+        },
+        {
+            "id": "claim_console",
+            "type": "function",
+            "name": "Claim Console Review",
+            "inputs": [
+                "tdm_out"
+            ],
+            "outputs": [
+                "claim_review_out"
+            ],
+            "operations": [
+                "extract claim data",
+                "evidence validation",
+                "case decision prep"
+            ]
+        },
+        {
+            "id": "decision_engine",
+            "type": "function",
+            "name": "SRS Decision Engine",
+            "inputs": [
+                "claim_review_out"
+            ],
+            "outputs": [
+                "final_resolution"
+            ],
+            "operations": [
+                "combine OSINT + TDM + Claim",
+                "final decision"
+            ]
+        },
+        {
+            "id": "logger",
+            "type": "httpRequest",
+            "name": "Audit Log",
+            "inputs": [
+                "final_resolution"
+            ],
+            "operations": [
+                "send to logging endpoint"
+            ]
+        },
+        {
+            "id": "notify_slack",
+            "type": "slack",
+            "name": "Slack Alert",
+            "inputs": [
+                "final_resolution"
+            ],
+            "operations": [
+                "notify team"
+            ]
+        }
+    ],
+    "connections": [
+        [
+            "webhook_intake",
+            "osint_processor"
+        ],
+        [
+            "osint_processor",
+            "tdm_processor"
+        ],
+        [
+            "tdm_processor",
+            "claim_console"
+        ],
+        [
+            "claim_console",
+            "decision_engine"
+        ],
+        [
+            "decision_engine",
+            "logger"
+        ],
+        [
+            "decision_engine",
+            "notify_slack"
+        ]
+    ]
+}

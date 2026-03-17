@@ -1,0 +1,140 @@
+{
+  "county": "lee",
+  "sale_date": "12/09/2025",
+  "case_count": 7,
+  "cases": [
+    {
+      "case_id": "83819",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001131",
+      "date_created": "08/26/2025",
+      "app_number": "2025001131",
+      "parcel_number": "02-44-26-08-00070.0150",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$10,684.86",
+      "surplus": 10684.86,
+      "details": {
+        "parties": "Found 13 records on 2 pages Page 1 of 2 Page 1 of 2 Page 2 of 2 Case Parties Name Party Type Street Address City State Zip Country JPL Investments Corp APPLICANT 8724 SW 72ND ST #382 MIAMI FL 33173-3512 United States CONNIE GRAICHEN SCHMIDT OWNER N550 STATE ROAD 73 RANDOLPH WI 53956 United States DAVID WANDREY OWNER 638 N LEWIS STREET #2 COLUMBUS WI 54930 United States DONALD WANDREY OWNER 425 N FRONT STREET COLUMBUS WI 53925 United States JUDITH GRAICHEN ECKERT OWNER 6526 HIGHWAY 38 FRANKSVILLE WI 53126 United States KAREN GRAICHEN WRASE OWNER 5530 W RODGERS STREET WEST ALLIS WI 53219 United States MICHAEL WANDREY OWNER W240N21151 DORCHESTER DRIVE PEWAUKEE WI 53018 United States STEVE WANDRY OWNER N3W31625 TWIN OAK DRIVE DELAFIELD WI 53018 United States STEVE WANDREY OWNER C/O MICHAEL WANDREY N28W22126 BURNINGWOOD LN WAUKESHA WI 53186 United States MICHAEL WANDREY OWNER 1205 E Lisbon St #336 Oconomowoc WI 53066 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 08/26/2025 WINDEP $675.00 $675.00 11/06/2025 Totals: $1,275.00 $1,275.00 payments Item Amt Due Amt Paid Received Bidder Default $598.75 $598.75 11/06/2025 Advertising $16.25 $16.25 11/06/2025 Advertising $65.00 $65.00 09/03/2025 Clerk of Court - Statutory Fee $60.00 $60.00 08/26/2025 Clerk of Court - Statutory Fee $60.00 $60.00 11/06/2025 Electronic Auction Fee $95.00 $95.00 08/26/2025 Mailing Costs - Certified Mail $122.65 $122.65 09/03/2025 NOA Recording Fee $10.00 $10.00 08/26/2025 Totals: $1,027.65 $1,027.65 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 20 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication 20250011310001.pdf Case Document Uploaded November 19, 2025 View INITIAL_LETTER INITIAL_LETTER0001.pdf The Initial Letter is now available November 6, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available November 6, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available November 6, 2025 View NOA_PUBLISHER NOA_PUBLISHER0001.pdf The NOA Publisher letter is available November 6, 2025 View Proof of Publication 2025001131 pop.pdf Case Document Uploaded October 7, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available September 25, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available September 3, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available September 3, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available September 3, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available September 3, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available September 3, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available September 3, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available September 3, 2025 View Recorded Notice of Application 2025001131.pdf Case Document Uploaded August 27, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available August 27, 2025 View Tax Deed Document 2025001131_Deed_Certification_(DR-513).pdf Case Document Uploaded August 26, 2025 View Tax Deed Document 2025001131_Deed_Application_(DR-512).pdf Case Document Uploaded August 26, 2025 View Tax Deed Document 2025001131_2025.08.22.17.50.07.lee.30682.pir.pdf Case Document Uploaded August 26, 2025 View Tax Deed Document 2025001131_2025.08.22.17.50.07.lee.30682.documents.pdf Case Document Uploaded August 26, 2025 View",
+        "disbursements": null
+      }
+    },
+    {
+      "case_id": "84529",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001524",
+      "date_created": "09/30/2025",
+      "app_number": "2025001524",
+      "parcel_number": "17-44-23-C2-03936.0440",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$27,526.67",
+      "surplus": 27526.67,
+      "details": {
+        "parties": "Found 4 records on 1 page Page 1 of 1 Page 1 of 1 Case Parties Name Party Type Street Address City State Zip Country Savvy FL LLC First Horizon Col... hover to see full name APPLICANT 17962 FOXBOROUGH LN BOCA RATON FL 33496 United States INVESTO CAPE CORAL LOTS LLC OWNER INCORP SERVICES, INC., REGISTERED AGENT 3458 LAKESHORE DRIVE TALLAHASSEE FL 32312 United States INVESTO CAPE CORAL LOTS LLC OWNER PO BOX 1826 5211702 RAMAT GAN ISRAEL ISRAEL Board of County Commissioners BOCC P.O. Box 398 Ft. Myers FL 33902 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 09/30/2025 Totals: $600.00 $600.00 payments Item Amt Due Amt Paid Received Advertising $65.00 $65.00 10/08/2025 Clerk of Court - Statutory Fee $60.00 $60.00 09/30/2025 Electronic Auction Fee $95.00 $95.00 09/30/2025 Leon County Sheriff $40.00 $40.00 10/08/2025 Leon County Sheriff Mailing Fee $5.00 $5.00 10/08/2025 Mailing Costs - Certified Mail $11.15 $11.15 10/08/2025 Mailing Costs - Registered Mail $32.50 $32.50 10/08/2025 NOA Recording Fee $10.00 $10.00 09/30/2025 Totals: $318.65 $318.65 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 18 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication POP 2025001524.pdf Case Document Uploaded November 10, 2025 View Sheriff's Service 2025001524 SN.pdf Case Document Uploaded November 6, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available October 30, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available October 8, 2025 View SHERIFF_LETTER_LABELS SHERIFF_LETTER_LABELS.pdf Sheriff Letters Labels Available October 8, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available October 8, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available October 8, 2025 View SHERIFF_LETTER SHERIFF_LETTER.pdf The Sheriff_Letter October 8, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available October 8, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available October 8, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available October 8, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available October 8, 2025 View Recorded Notice of Application 2025001524 noa.pdf Case Document Uploaded October 1, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available October 1, 2025 View Tax Deed Document 2025001524_Deed_Certification_(DR-513).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001524_Deed_Application_(DR-512).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001524_2025.09.23.12.17.42.lee.31075.pir.pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001524_2025.09.23.12.17.42.lee.31075.documents.pdf Case Document Uploaded September 30, 2025 View",
+        "disbursements": null
+      }
+    },
+    {
+      "case_id": "84530",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001529",
+      "date_created": "09/30/2025",
+      "app_number": "2025001529",
+      "parcel_number": "18-45-27-18-00061.0110",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$20,257.37",
+      "surplus": 20257.37,
+      "details": {
+        "parties": "Found 5 records on 1 page Page 1 of 1 Page 1 of 1 Case Parties Name Party Type Street Address City State Zip Country Savvy FL LLC First Horizon Col... hover to see full name APPLICANT 17962 FOXBOROUGH LN BOCA RATON FL 33496 United States ROY W EVANS OWNER 7476 SCHOOL AVE BALTIMORE MD 21222 United States ROY W EVANS OWNER 321 FITZINGO DRIVE WILLIAMSBURG PA 16693 United States FLORIDA LANDMARK COMMUNITIES, ... hover to see full name INTERESTED PARTY C/O DANIELLE M. DAHL 145 CITY PLACE, SUITE 300 PALM COAST FL 32164 United States Board of County Commissioners BOCC P.O. Box 398 Ft. Myers FL 33902 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 09/30/2025 Totals: $600.00 $600.00 payments Item Amt Due Amt Paid Received Advertising $65.00 $65.00 10/08/2025 Clerk of Court - Statutory Fee $60.00 $60.00 09/30/2025 Electronic Auction Fee $95.00 $95.00 09/30/2025 Mailing Costs - Certified Mail $33.45 $33.45 10/08/2025 NOA Recording Fee $10.00 $10.00 09/30/2025 Totals: $263.45 $263.45 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 15 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication POP 2025001529.pdf Case Document Uploaded November 10, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available October 30, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available October 8, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available October 8, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available October 8, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available October 8, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available October 8, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available October 8, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available October 8, 2025 View Recorded Notice of Application 2025001529 noa.pdf Case Document Uploaded October 1, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available October 1, 2025 View Tax Deed Document 2025001529_Deed_Certification_(DR-513).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001529_Deed_Application_(DR-512).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001529_2025.09.23.12.33.19.lee.31080.pir.pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001529_2025.09.23.12.33.19.lee.31080.documents.pdf Case Document Uploaded September 30, 2025 View",
+        "disbursements": null
+      }
+    },
+    {
+      "case_id": "84536",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001543",
+      "date_created": "09/30/2025",
+      "app_number": "2025001543",
+      "parcel_number": "25-45-27-15-00084.0170",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$20,404.08",
+      "surplus": 20404.08,
+      "details": {
+        "parties": "Found 6 records on 1 page Page 1 of 1 Page 1 of 1 Case Parties Name Party Type Street Address City State Zip Country Savvy FL LLC First Horizon Col... hover to see full name APPLICANT 17962 FOXBOROUGH LN BOCA RATON FL 33496 United States EZECK JEAN-CHARLES OWNER 2860 ORANGE GROVE TRAIL NAPLES FL 34120 United States EZECK JEAN CHARLES OWNER 904 NEEDLETOP CT MCDONOUGH GA 30253 United States ALISENA JEAN-CHARLES OWNER 2860 ORANGE GROVE TRAIL NAPLES FL 34120 United States FLORIDA LANDMARK COMMUNITIES, ... hover to see full name INTERESTED PARTY C/O DANIELLE M. DAHL 145 CITY PLACE, SUITE 300 PALM COAST FL 32164 United States Board of County Commissioners BOCC P.O. Box 398 Ft. Myers FL 33902 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 09/30/2025 Totals: $600.00 $600.00 payments Item Amt Due Amt Paid Received Advertising $65.00 $65.00 10/08/2025 Clerk of Court - Statutory Fee $60.00 $60.00 09/30/2025 Collier County Sheriff $80.00 $80.00 10/08/2025 Collier County Sheriff Mailing Fee $5.00 $5.00 10/08/2025 Electronic Auction Fee $95.00 $95.00 09/30/2025 Mailing Costs - Certified Mail $44.60 $44.60 10/08/2025 NOA Recording Fee $10.00 $10.00 09/30/2025 Totals: $359.60 $359.60 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 19 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication POP 2025001543.pdf Case Document Uploaded November 10, 2025 View Sheriff's Service 2025001543 SN.pdf Case Document Uploaded November 3, 2025 View Sheriff's Service 2025001543 SN 2.pdf Case Document Uploaded November 3, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available October 30, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available October 8, 2025 View SHERIFF_LETTER SHERIFF_LETTER.pdf The Sheriff_Letter October 8, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available October 8, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available October 8, 2025 View SHERIFF_LETTER_LABELS SHERIFF_LETTER_LABELS.pdf Sheriff Letters Labels Available October 8, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available October 8, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available October 8, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available October 8, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available October 8, 2025 View Recorded Notice of Application 2025001543 noa.pdf Case Document Uploaded October 1, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available October 1, 2025 View Tax Deed Document 2025001543_Deed_Certification_(DR-513).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001543_Deed_Application_(DR-512).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001543_2025.09.26.08.50.22.lee.31094.pir.pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001543_2025.09.26.08.50.22.lee.31094.documents.pdf Case Document Uploaded September 30, 2025 View",
+        "disbursements": null
+      }
+    },
+    {
+      "case_id": "84543",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001581",
+      "date_created": "09/30/2025",
+      "app_number": "2025001581",
+      "parcel_number": "08-44-23-C4-04011.0010",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$33,648.84",
+      "surplus": 33648.84,
+      "details": {
+        "parties": "Found 4 records on 1 page Page 1 of 1 Page 1 of 1 Case Parties Name Party Type Street Address City State Zip Country Canal Tax LLC SBMUNI Cust For APPLICANT PO BOX 31191 TAMPA FL 33631-3191 United States VICTOR MANUEL DAZA OWNER C/O ROYAL SOUTHWEST INVEST GROUP 6303 BLUE LAGOON DR. #400 MIAMI FL 33126 United States CARMEN ISABEL VILLARRE JIMENEZ OWNER C/O ROYAL SOUTHWEST INVEST GROUP 6303 BLUE LAGOON DR # 400 MIAMI FL 33126 United States Board of County Commissioners BOCC P.O. Box 398 Ft. Myers FL 33902 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 09/30/2025 Totals: $600.00 $600.00 payments Item Amt Due Amt Paid Received Advertising $65.00 $65.00 10/08/2025 Clerk of Court - Statutory Fee $60.00 $60.00 09/30/2025 Electronic Auction Fee $95.00 $95.00 09/30/2025 Mailing Costs - Certified Mail $22.30 $22.30 10/08/2025 Miami-Dade County Sheriff $80.00 $80.00 10/08/2025 Miami-Dade County Sheriff Mailing Fee $5.00 $5.00 10/08/2025 NOA Recording Fee $10.00 $10.00 09/30/2025 Totals: $337.30 $337.30 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 19 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication POP 2025001581.pdf Case Document Uploaded November 10, 2025 View Sheriff's Service 2025001581 SN.pdf Case Document Uploaded November 4, 2025 View Sheriff's Service 2025001581 SN 2.pdf Case Document Uploaded November 4, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available October 30, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available October 8, 2025 View SHERIFF_LETTER_LABELS SHERIFF_LETTER_LABELS.pdf Sheriff Letters Labels Available October 8, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available October 8, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available October 8, 2025 View SHERIFF_LETTER SHERIFF_LETTER.pdf The Sheriff_Letter October 8, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available October 8, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available October 8, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available October 8, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available October 8, 2025 View Recorded Notice of Application 2025001581 noa.pdf Case Document Uploaded October 1, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available October 1, 2025 View Tax Deed Document 2025001581_Deed_Certification_(DR-513).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001581_Deed_Application_(DR-512).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001581_2025.09.26.15.59.23.lee.31132.pir.pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001581_2025.09.26.15.59.23.lee.31132.documents.pdf Case Document Uploaded September 30, 2025 View",
+        "disbursements": null
+      }
+    },
+    {
+      "case_id": "84550",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001619",
+      "date_created": "09/30/2025",
+      "app_number": "2025001619",
+      "parcel_number": "03-44-26-05-00024.0130",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$14,987.86",
+      "surplus": 14987.86,
+      "details": {
+        "parties": "Found 7 records on 1 page Page 1 of 1 Page 1 of 1 Case Parties Name Party Type Street Address City State Zip Country Canal Tax LLC SBMUNI Cust For APPLICANT PO BOX 31191 TAMPA FL 33631-3191 United States MSM DEAL HOLDINGS LLC OWNER C/O MYRON MONSRUD 39911 220TH ST ROSEAU MN 56751 United States MSM DEAL HOLDINGS, LLC OWNER 10411 DEAL RD NORTH FORT MYERS FL 33917 United States MSM DEAL HOLDINGS, LLC OWNER SPIEGEL & UTRERA, P.A., REGISTERED AGENT 1840 SW 22ND ST. 4TH FLOOR MIAMI FL 33145 United States FLORIDA LANDMARK COMMUNITIES, ... hover to see full name INTERESTED PARTY C/O DANIELLE M. DAHL 145 CITY PLACE, SUITE 300 PALM COAST FL 32164 United States ERIK S MONSRUD PRIOR PAYER 387 Cowan Valley Estates Sylva NC 28779 United States Board of County Commissioners BOCC P.O. Box 398 Ft. Myers FL 33902 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 09/30/2025 Totals: $600.00 $600.00 payments Item Amt Due Amt Paid Received Advertising $65.00 $65.00 10/08/2025 Clerk of Court - Statutory Fee $60.00 $60.00 09/30/2025 Electronic Auction Fee $95.00 $95.00 09/30/2025 Lee County Sheriff $40.00 $40.00 10/08/2025 Mailing Costs - Certified Mail $55.75 $55.75 10/08/2025 Miami-Dade County Sheriff $40.00 $40.00 10/08/2025 Miami-Dade County Sheriff Mailing Fee $5.00 $5.00 10/08/2025 NOA Recording Fee $10.00 $10.00 09/30/2025 Totals: $370.75 $370.75 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 19 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication POP 2025001619.pdf Case Document Uploaded November 10, 2025 View Sheriff's Service 2025001619 SN0001.pdf Case Document Uploaded November 7, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available October 30, 2025 View Sheriff's Service 2025001619 SN.pdf Case Document Uploaded October 23, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available October 8, 2025 View SHERIFF_LETTER SHERIFF_LETTER.pdf The Sheriff_Letter October 8, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available October 8, 2025 View SHERIFF_LETTER_LABELS SHERIFF_LETTER_LABELS.pdf Sheriff Letters Labels Available October 8, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available October 8, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available October 8, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available October 8, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available October 8, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available October 8, 2025 View Recorded Notice of Application 2025001619 noa.pdf Case Document Uploaded October 1, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available October 1, 2025 View Tax Deed Document 2025001619_Deed_Certification_(DR-513).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001619_Deed_Application_(DR-512).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001619_2025.09.29.08.46.31.lee.31170.pir.pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001619_2025.09.29.08.46.31.lee.31170.documents.pdf Case Document Uploaded September 30, 2025 View",
+        "disbursements": null
+      }
+    },
+    {
+      "case_id": "84553",
+      "status": "ACTIVE - SOLD BIDDER",
+      "case_number": "2025001624",
+      "date_created": "09/30/2025",
+      "app_number": "2025001624",
+      "parcel_number": "12-44-26-03-00027.0100",
+      "sale_date": "12/09/2025",
+      "surplus_raw": "$13,739.22",
+      "surplus": 13739.22,
+      "details": {
+        "parties": "Found 7 records on 1 page Page 1 of 1 Page 1 of 1 Case Parties Name Party Type Street Address City State Zip Country Canal Tax LLC SBMUNI Cust For APPLICANT PO BOX 31191 TAMPA FL 33631-3191 United States MSM DEAL HOLDINGS LLC OWNER C/O MYRON MONSRUD 39911 220TH ST ROSEAU MN 56751 United States MSM DEAL HOLDINGS, LLC OWNER 10411 DEAL RD NORTH FORT MYERS FL 33917 United States MSM DEAL HOLDINGS, LLC OWNER SPIEGEL & UTRERA, P.A., REGISTERED AGENT 1840 SW 22ND ST. 4TH FLOOR MIAMI FL 33145 United States FLORIDA LANDMARK COMMUNITIES, ... hover to see full name INTERESTED PARTY C/O DANIELLE M. DAHL 145 CITY PLACE, SUITE 300 PALM COAST FL 32164 United States ERIK S MONSRUD PRIOR PAYER 387 Cowan Valley Estates Sylva NC 28779 United States Board of County Commissioners BOCC P.O. Box 398 Ft. Myers FL 33902 United States",
+        "funds": "Case Funds deposits Item Amt Due Amt Paid Received Case Deposit $600.00 $600.00 09/30/2025 Totals: $600.00 $600.00 payments Item Amt Due Amt Paid Received Advertising $65.00 $65.00 10/08/2025 Clerk of Court - Statutory Fee $60.00 $60.00 09/30/2025 Electronic Auction Fee $95.00 $95.00 09/30/2025 Lee County Sheriff $40.00 $40.00 10/08/2025 Mailing Costs - Certified Mail $55.75 $55.75 10/08/2025 Miami-Dade County Sheriff $40.00 $40.00 10/08/2025 Miami-Dade County Sheriff Mailing Fee $5.00 $5.00 10/08/2025 NOA Recording Fee $10.00 $10.00 09/30/2025 Totals: $370.75 $370.75 disbursements Item Amt Due Amt Paid Received Totals: $0.00 $0.00",
+        "notifications": null,
+        "fees": null,
+        "documents": "Found 19 records on 1 page Page 1 of 1 Page 1 of 1 Case Documents Document Details Upload Date View Proof of Publication POP 2025001624.pdf Case Document Uploaded November 10, 2025 View Sheriff's Service 2025001624 SN0001.pdf Case Document Uploaded November 7, 2025 View COM_PARTIES COM_PARTIES.pdf Certificate of Mailings available October 30, 2025 View Sheriff's Service 2025001624 SN.pdf Case Document Uploaded October 21, 2025 View NOA_POSTCARD NOA_POSTCARD.pdf The NOA Postcard letter is available October 8, 2025 View SHERIFF_LETTER_LABELS SHERIFF_LETTER_LABELS.pdf Sheriff Letters Labels Available October 8, 2025 View NOA_PARTIES NOA_PARTIES.pdf The NOA parties letter is available October 8, 2025 View NOA_PARTIES_LABELS NOA_PARTIES_LABELS.pdf NOA Parties Labels Available October 8, 2025 View SHERIFF_LETTER SHERIFF_LETTER.pdf The Sheriff_Letter October 8, 2025 View NOA_PUBLISHER NOA_PUBLISHER.pdf The NOA Publisher letter is available October 8, 2025 View NOA_PUBLISHER_LABELS NOA_PUBLISHER_LABELS.pdf NOA Publishers Labels Available October 8, 2025 View INITIAL_LETTER INITIAL_LETTER.pdf The Initial Letter is now available October 8, 2025 View INITIAL_LETTER_LABELS INITIAL_LETTER_LABELS.pdf Initial Letters Labels Available October 8, 2025 View Recorded Notice of Application 2025001624 noa.pdf Case Document Uploaded October 1, 2025 View NOA_RECORDING NOA_RECORDING.pdf The NOA Recording is available October 1, 2025 View Tax Deed Document 2025001624_Deed_Certification_(DR-513).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001624_Deed_Application_(DR-512).pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001624_2025.09.29.07.31.56.lee.31175.pir.pdf Case Document Uploaded September 30, 2025 View Tax Deed Document 2025001624_2025.09.29.07.31.56.lee.31175.documents.pdf Case Document Uploaded September 30, 2025 View",
+        "disbursements": null
+      }
+    }
+  ]
+}

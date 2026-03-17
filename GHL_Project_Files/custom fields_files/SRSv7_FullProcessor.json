@@ -1,0 +1,250 @@
+{
+  "name": "SRSv7_FullProcessor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "srsv7-full-intake",
+        "options": {}
+      },
+      "id": "02c3dd0e-149b-40d2-8d35-b61185278959",
+      "name": "SRS Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -944,
+        16
+      ],
+      "typeVersion": 2.1,
+      "webhookId": "5ad879a1-a5f6-4f59-aad0-344988b63288"
+    },
+    {
+      "parameters": {},
+      "id": "5b961cd5-b723-4511-9401-8f05babfddc5",
+      "name": "Log Raw Payload",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -752,
+        16
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "functionCode": "\n// Normalize incoming GHL payload into a clean SRS object\nconst contact = items[0].json;\nreturn [{\n  json: {\n    contactId: contact.contactId || contact.id,\n    firstName: contact.firstName,\n    lastName: contact.lastName,\n    email: contact.email,\n    phone: contact.phone,\n    pipelineId: contact.pipelineId,\n    stageId: contact.stageId,\n    // Attach raw payload for debugging\n    raw: contact\n  }\n}];\n"
+      },
+      "id": "110f7a31-e13e-4a01-8666-09057823bbae",
+      "name": "Normalize Data",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        -544,
+        16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "functionCode": "\n// Placeholder OSINT logic: derive simple signal + confidence\nconst item = items[0].json;\nconst signals = [];\nlet score = 0;\n\n// Example pseudo-logic (to be replaced with real OSINT sources)\nif (item.email && item.email.endsWith('.ru')) {\n  signals.push('high_risk_domain');\n  score += 70;\n}\nif (item.phone && item.phone.startsWith('+7')) {\n  signals.push('geo_flag');\n  score += 20;\n}\n\nreturn [{\n  json: {\n    ...item,\n    osint: {\n      signals,\n      confidenceScore: Math.min(score, 100)\n    }\n  }\n}];\n"
+      },
+      "id": "a3a2b712-d766-41a1-8390-ff2ac51848e8",
+      "name": "OSINT Module",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        -352,
+        -96
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "functionCode": "\n// Placeholder RealTDM logic: compute a TDM score based on OSINT\nconst item = items[0].json;\nconst osintScore = item.osint?.confidenceScore || 0;\n\n// Simple TDM scoring model\nconst tdmScore = Math.round(osintScore * 0.8 + 10); // example weighting\n\nreturn [{\n  json: {\n    ...item,\n    realTDM: {\n      score: Math.min(tdmScore, 100),\n      model: 'v1-sample'\n    }\n  }\n}];\n"
+      },
+      "id": "3ad221b4-789c-4574-bbbc-72fde0920d11",
+      "name": "RealTDM Module",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        -352,
+        64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "functionCode": "\n// Placeholder Claim logic: inject static claim analysis\nconst item = items[0].json;\n\n// In real system, you'd pull structured claim fields from item.raw or external source\nconst claimRisk = item.realTDM?.score > 70 ? 'high' : 'normal';\n\nreturn [{\n  json: {\n    ...item,\n    claim: {\n      riskLevel: claimRisk,\n      notes: claimRisk === 'high' ? 'Requires human review' : 'Standard case'\n    }\n  }\n}];\n"
+      },
+      "id": "d227120e-9f32-4793-83c7-0d5f4fd1f2aa",
+      "name": "Claim Console Module",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        -352,
+        224
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "functionCode": "\n// Combine OSINT + TDM + Claim into a decision\nconst item = items[0].json;\nconst osScore = item.osint?.confidenceScore || 0;\nconst tdmScore = item.realTDM?.score || 0;\nconst riskLevel = item.claim?.riskLevel || 'normal';\n\nlet decision = 'approve';\nlet reason = 'Low combined risk';\nlet combinedScore = Math.round((osScore + tdmScore) / 2);\n\nif (combinedScore > 75 || riskLevel === 'high') {\n  decision = 'escalate';\n  reason = 'High risk score or flagged by claim analysis';\n}\nif (combinedScore > 90) {\n  decision = 'decline';\n  reason = 'Very high combined risk score';\n}\n\nreturn [{\n  json: {\n    ...item,\n    srsDecision: {\n      decision,\n      reason,\n      combinedScore\n    }\n  }\n}];\n"
+      },
+      "id": "f8666ffc-c6e5-4e63-9c2b-3eef35c6bae7",
+      "name": "Decision Engine",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        -144,
+        64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{`https://rest.gohighlevel.com/v1/contacts/${$json[\"contactId\"]}`}}",
+        "options": {}
+      },
+      "id": "dac7ec1f-ef0f-4b0f-8ed8-d6bd58d315e0",
+      "name": "Update GHL Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        64,
+        16
+      ],
+      "typeVersion": 4.3
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://rest.gohighlevel.com/v1/notes/",
+        "options": {}
+      },
+      "id": "c929a8e9-8799-4dee-85f0-de1f06d38981",
+      "name": "Add GHL Note (Decision Summary)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        64,
+        176
+      ],
+      "typeVersion": 4.3
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "f3bd78a2-74c8-4f31-8f58-3bf8e2dbe5ae",
+      "name": "Respond to GHL",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        256,
+        64
+      ],
+      "typeVersion": 1.4
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "SRS Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Log Raw Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Raw Payload": {
+      "main": [
+        [
+          {
+            "node": "Normalize Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Data": {
+      "main": [
+        [
+          {
+            "node": "OSINT Module",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RealTDM Module",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Claim Console Module",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OSINT Module": {
+      "main": [
+        [
+          {
+            "node": "RealTDM Module",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RealTDM Module": {
+      "main": [
+        [
+          {
+            "node": "Claim Console Module",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Console Module": {
+      "main": [
+        [
+          {
+            "node": "Decision Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision Engine": {
+      "main": [
+        [
+          {
+            "node": "Update GHL Contact",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add GHL Note (Decision Summary)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to GHL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fb73f570-2017-4290-999c-5f913f5b0cc2",
+  "meta": {
+    "instanceId": "b8794ba2e473dd8e6fb98179c6686dc2bb6b7324010a0606458e416547268de9"
+  },
+  "id": "GqmBjWJaqxYmVGjV",
+  "tags": []
+}

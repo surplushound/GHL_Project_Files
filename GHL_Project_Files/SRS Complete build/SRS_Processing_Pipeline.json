@@ -1,0 +1,10 @@
+{
+    "name": "SRS Processing Pipeline",
+    "stages": [
+        "TDM Evaluation",
+        "Claim Review",
+        "Risk/Threat Assessment",
+        "Verification Required",
+        "Processing Complete"
+    ]
+}

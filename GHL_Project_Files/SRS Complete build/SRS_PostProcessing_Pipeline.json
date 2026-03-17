@@ -1,0 +1,10 @@
+{
+    "name": "SRS Post-Processing Pipeline",
+    "stages": [
+        "Notifications Sent",
+        "Case Updates",
+        "Client Follow-Up",
+        "SLA Review",
+        "Closed/Archived"
+    ]
+}

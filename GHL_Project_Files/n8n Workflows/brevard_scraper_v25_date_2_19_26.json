@@ -1,0 +1,163 @@
+{
+  "name": "Brevard Scraper v25 - Date 2/19/26",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-800, 300],
+      "id": "manual-v25",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": false,
+            "actions": [
+              { "type": "wait", "milliseconds": 5000 },
+              { "type": "scroll", "direction": "down", "amount": 300 },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "02/19/2026" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/19/2026" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": "#filterBalanceType" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": "#filterBalanceType option[value='surplus']" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 15000 },
+              { "type": "scroll", "direction": "down", "amount": 500 },
+              { "type": "wait", "milliseconds": 2000 }
+            ],
+            "mobile": false,
+            "waitFor": 15000,
+            "timeout": 180000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "firecrawl-v25",
+      "name": "Firecrawl Browser"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format for Grok\nconst html = $json.data?.markdown ?? $json.data?.text ?? '';\n\nconst prompt = `Extract ALL Brevard surplus cases matching:\n- Status: ACTIVE\n- Surplus >= $25,000\n- Owner: INDIVIDUAL (no LLC, INC, CORP, TRUST, BANK)\n\nFor each case get:\n- Case Number\n- Owner Name  \n- Property Address\n- Surplus Amount\n- Status\n\nOutput JSON:\n{\n  \"found\": true,\n  \"cases\": [\n    {\"Case_Number\":\"\",\"Owner_Name\":\"\",\"Site_Address\":\"\",\"surplus_amount\":\"\",\"Status\":\"\"}\n  ]\n}\nIf none: {\"found\":false,\"cases\":[]}\n\nDATA:\\n${html.substring(0, 8000)}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "prepGrok"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep-v25",
+      "name": "Prepare Grok"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message, model: $json.model }) }}",
+        "options": { "timeout": 90000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok-v25",
+      "name": "Grok (FREE)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Grok response\nconst raw = $json.response ?? '';\nlet parsed;\ntry {\n  const jsonMatch = raw.match(/```json\\n?([\\s\\S]*?)\\n?```/) || raw.match(/{[\\s\\S]*}/);\n  parsed = JSON.parse(jsonMatch ? jsonMatch[1] || jsonMatch[0] : raw);\n} catch (e) {\n  parsed = { found: false, cases: [] };\n}\n\nif (!parsed.found || !parsed.cases?.length) {\n  return [{ json: { cases: [], found: false } }];\n}\n\nreturn parsed.cases.map(c => ({ json: { ...c, found: true } }));",
+        "functionName": "parseGrok"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse-v25",
+      "name": "Parse Cases"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            { "value1": "={{ $json.found === false }}", "operation": "isTrue" }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if-v25",
+      "name": "Check Found"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { message: 'No qualifying cases found', content: '# No Cases\\n\\nNo qualifying surplus cases found.' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 150],
+      "id": "none-v25",
+      "name": "No Cases"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Collect all cases into markdown table\nconst cases = items.map(i => i.json);\n\nconst date = new Date().toISOString().split('T')[0];\nlet md = `# Brevard Surplus Cases\\n\\n`;\nmd += `**Scrape Date:** ${date}\\n`;\nmd += `**Target Date:** 02/19/2026\\n\\n`;\nmd += `**Total Cases:** ${cases.length}\\n\\n`;\nmd += `## Cases\\n\\n`;\nmd += `| Case # | Owner | Address | Surplus | Status |\\n`;\nmd += `|--------|-------|---------|---------|--------|\\n`;\n\ncases.forEach(c => {\n  md += `| ${c.Case_Number || ''} | ${c.Owner_Name || ''} | ${c.Site_Address || ''} | ${c.surplus_amount || ''} | ${c.Status || ''} |\\n`;\n});\n\nmd += `\\n---\\n*Generated by Brevard Scraper v25*\\n`;\n\nreturn [{ json: { content: md } }];",
+        "functionName": "toMarkdown"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 400],
+      "id": "markdown-v25",
+      "name": "Convert to Markdown"
+    },
+    {
+      "parameters": {
+        "fileName": "C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md",
+        "options": {
+          "overwrite": true
+        }
+      },
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [600, 400],
+      "id": "write-v25",
+      "name": "Write Markdown File"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {
+      "main": [[{ "node": "Firecrawl Browser", "type": "main", "index": 0 }]]
+    },
+    "Firecrawl Browser": {
+      "main": [[{ "node": "Prepare Grok", "type": "main", "index": 0 }]]
+    },
+    "Prepare Grok": {
+      "main": [[{ "node": "Grok (FREE)", "type": "main", "index": 0 }]]
+    },
+    "Grok (FREE)": {
+      "main": [[{ "node": "Parse Cases", "type": "main", "index": 0 }]]
+    },
+    "Parse Cases": {
+      "main": [[{ "node": "Check Found", "type": "main", "index": 0 }]]
+    },
+    "Check Found": {
+      "main": [
+        [{ "node": "No Cases", "type": "main", "index": 0 }],
+        [{ "node": "Convert to Markdown", "type": "main", "index": 0 }]
+      ]
+    },
+    "No Cases": {
+      "main": [[{ "node": "Write Markdown File", "type": "main", "index": 0 }]]
+    },
+    "Convert to Markdown": {
+      "main": [[{ "node": "Write Markdown File", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "name": "Brevard Scraper v27 - Exact v19 Actions",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-800, 300],
+      "id": "manual-v27",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": false,
+            "actions": [
+              { "type": "wait", "milliseconds": 8000 },
+              { "type": "click", "selector": ".btn-hide-disclaimer", "optional": true },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "02/19/2026" },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/19/2026" },
+              { "type": "select", "selector": "#filterBalanceType", "value": "surplus" },
+              { "type": "wait", "milliseconds": 1000 },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 15000 },
+              { "type": "scroll", "direction": "down", "amount": 500 },
+              { "type": "wait", "milliseconds": 3000 }
+            ],
+            "mobile": false,
+            "waitFor": 15000,
+            "timeout": 300000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "firecrawl-v27",
+      "name": "Firecrawl Browser (Exact v19)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check what Firecrawl returned\nconst html = $json.data?.markdown ?? $json.data?.text ?? '';\n\nconsole.log('HTML length:', html.length);\n\nif (html.length < 200) {\n  throw new Error('Firecrawl returned empty data. HTML length: ' + html.length);\n}\n\nconst prompt = `Extract ALL Brevard surplus cases from this page data:\n\nDATA:\n${html.substring(0, 12000)}\n\nFind cases matching:\n- Status: ACTIVE\n- Surplus >= $25,000\n- Owner: INDIVIDUAL (no LLC, INC, CORP, TRUST, BANK)\n\nOutput JSON:\n{\n  \"found\": true,\n  \"cases\": [\n    {\"Case_Number\":\"\",\"Owner_Name\":\"\",\"Site_Address\":\"\",\"surplus_amount\":\"\",\"Status\":\"\"}\n  ]\n}\nIf none: {\"found\":false,\"cases\":[]}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "prepGrok"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep-v27",
+      "name": "Prepare Grok"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message, model: $json.model }) }}",
+        "options": { "timeout": 90000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok-v27",
+      "name": "Grok (FREE)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Grok response\nconst raw = $json.response ?? '';\nlet parsed;\ntry {\n  const jsonMatch = raw.match(/```json\\n?([\\s\\S]*?)\\n?```/) || raw.match(/{[\\s\\S]*}/);\n  parsed = JSON.parse(jsonMatch ? jsonMatch[1] || jsonMatch[0] : raw);\n} catch (e) {\n  parsed = { found: false, cases: [] };\n}\n\nif (!parsed.found || !parsed.cases?.length) {\n  return [{ json: { cases: [], found: false } }];\n}\n\nreturn parsed.cases.map(c => ({ json: { ...c, found: true } }));",
+        "functionName": "parseGrok"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse-v27",
+      "name": "Parse Cases"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            { "value1": "={{ $json.found === false }}", "operation": "isTrue" }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if-v27",
+      "name": "Check Found"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { message: 'No qualifying cases', content: '# No Cases\\n' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 150],
+      "id": "none-v27",
+      "name": "No Cases"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Convert to markdown\nconst cases = items.map(i => i.json);\nconst date = new Date().toISOString().split('T')[0];\nlet md = `# Brevard Surplus Cases\\n\\n**Date:** ${date}\\n**Total:** ${cases.length}\\n\\n| Case # | Owner | Address | Surplus | Status |\\n|--------|-------|---------|---------|--------|\\n`;\ncases.forEach(c => {\n  md += `| ${c.Case_Number||''} | ${c.Owner_Name||''} | ${c.Site_Address||''} | ${c.surplus_amount||''} | ${c.Status||''} |\\n`;\n});\nreturn [{ json: { content: md } }];",
+        "functionName": "toMarkdown"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 400],
+      "id": "markdown-v27",
+      "name": "Convert to Markdown"
+    },
+    {
+      "parameters": {
+        "fileName": "C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md",
+        "options": { "overwrite": true }
+      },
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [600, 400],
+      "id": "write-v27",
+      "name": "Write Markdown File"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {
+      "main": [[{ "node": "Firecrawl Browser (Exact v19)", "type": "main", "index": 0 }]]
+    },
+    "Firecrawl Browser (Exact v19)": {
+      "main": [[{ "node": "Prepare Grok", "type": "main", "index": 0 }]]
+    },
+    "Prepare Grok": {
+      "main": [[{ "node": "Grok (FREE)", "type": "main", "index": 0 }]]
+    },
+    "Grok (FREE)": {
+      "main": [[{ "node": "Parse Cases", "type": "main", "index": 0 }]]
+    },
+    "Parse Cases": {
+      "main": [[{ "node": "Check Found", "type": "main", "index": 0 }]]
+    },
+    "Check Found": {
+      "main": [
+        [{ "node": "No Cases", "type": "main", "index": 0 }],
+        [{ "node": "Convert to Markdown", "type": "main", "index": 0 }]
+      ]
+    },
+    "No Cases": {
+      "main": [[{ "node": "Write Markdown File", "type": "main", "index": 0 }]]
+    },
+    "Convert to Markdown": {
+      "main": [[{ "node": "Write Markdown File", "type": "main", "index": 0 }]]
+    }
+  }
+}

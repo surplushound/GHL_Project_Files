@@ -1,0 +1,10 @@
+{
+    "name": "SRS Decision Pipeline",
+    "stages": [
+        "Decision Pending",
+        "Approved Case",
+        "Rejected Case",
+        "Manual Escalation",
+        "Decision Finalized"
+    ]
+}

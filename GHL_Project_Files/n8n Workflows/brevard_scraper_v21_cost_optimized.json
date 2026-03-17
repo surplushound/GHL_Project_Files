@@ -1,0 +1,170 @@
+{
+  "name": "Brevard Scraper v21 - COST OPTIMIZED",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-800, 300],
+      "id": "manual-trigger-v21",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "operation": "map",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "options": {
+          "limit": 50,
+          "excludePatterns": ["*/css/*", "*/js/*", "*/images/*"]
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "firecrawl-map-v21",
+      "name": "Firecrawl Map (Free)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Filter URLs to get case detail pages only\nconst allLinks = $json.links || [];\nconst caseLinks = allLinks.filter(link => \n  link.includes('/cases/') && !link.includes('/cases/list')\n);\n\n// Take only first 10 for testing (reduce for cost)\nconst limitedLinks = caseLinks.slice(0, 10);\n\nreturn limitedLinks.map(link => ({ json: { url: link } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "filter-urls-v21",
+      "name": "Filter to Case Detail URLs"
+    },
+    {
+      "parameters": {
+        "batchSize": 1
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [-200, 300],
+      "id": "loop-cases-v21",
+      "name": "Loop Through Cases"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ $json.url }}",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": true,
+            "actions": [
+              { "type": "wait", "milliseconds": 2000 }
+            ],
+            "timeout": 30000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "id": "firecrawl-scrape-v21",
+      "name": "Scrape Individual Case"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare prompt for GROK (FREE - local)\nconst html = $json.data?.markdown ?? $json.data?.text ?? '';\n\nconst prompt = `Extract from this Brevard County case page:\n\n${html.substring(0, 5000)}\n\nOutput JSON:\n{\n  \"Case_Number\": \"\",\n  \"Owner_Name\": \"\",\n  \"Site_Address\": \"\",\n  \"surplus_amount\": \"\",\n  \"Status\": \"\"\n}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "prep-grok-v21",
+      "name": "Prepare Grok Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message, model: $json.model }) }}",
+        "options": { "timeout": 60000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [400, 300],
+      "id": "grok-v21",
+      "name": "Grok API (FREE)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Grok JSON response\nconst raw = $json.response ?? '';\nlet parsed;\ntry {\n  const jsonMatch = raw.match(/```json\\n?([\\s\\S]*?)\\n?```/) || raw.match(/{[\\s\\S]*}/);\n  const clean = jsonMatch ? jsonMatch[1] || jsonMatch[0] : raw;\n  parsed = JSON.parse(clean.trim());\n} catch (e) {\n  parsed = { error: \"Parse failed\" };\n}\n\n// Filter: only keep if surplus >= $25,000 and ACTIVE\nconst amount = parseFloat((parsed.surplus_amount || '0').replace(/[$,]/g, ''));\nif (amount < 25000 || !parsed.Status?.includes('ACTIVE')) {\n  return []; // Skip this case\n}\n\nreturn [{ json: parsed }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [600, 300],
+      "id": "filter-qualify-v21",
+      "name": "Filter Qualifying Cases"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": "1y07nKOX5CU4KNg6RSwrjuQsbVAcRNLVhB0f5ImiNTSM",
+        "sheetName": "Brevard_Cost_Optimized",
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Case_Number": "={{ $json.Case_Number || '' }}",
+            "Owner_Name": "={{ $json.Owner_Name || '' }}",
+            "Site_Address": "={{ $json.Site_Address || '' }}",
+            "surplus_amount": "={{ $json.surplus_amount || '' }}",
+            "Status": "={{ $json.Status || '' }}",
+            "scrape_date": "={{ $now.toISO() }}",
+            "cost": "={{ $execution.input?.previousNode || 'v21' }}"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [800, 300],
+      "id": "gsheets-v21",
+      "name": "Google Sheets - Append"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {
+      "main": [
+        [{ "node": "Firecrawl Map (Free)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firecrawl Map (Free)": {
+      "main": [
+        [{ "node": "Filter to Case Detail URLs", "type": "main", "index": 0 }]
+      ]
+    },
+    "Filter to Case Detail URLs": {
+      "main": [
+        [{ "node": "Loop Through Cases", "type": "main", "index": 0 }]
+      ]
+    },
+    "Loop Through Cases": {
+      "main": [
+        [{ "node": "Scrape Individual Case", "type": "main", "index": 0 }]
+      ]
+    },
+    "Scrape Individual Case": {
+      "main": [
+        [{ "node": "Prepare Grok Prompt", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare Grok Prompt": {
+      "main": [
+        [{ "node": "Grok API (FREE)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Grok API (FREE)": {
+      "main": [
+        [{ "node": "Filter Qualifying Cases", "type": "main", "index": 0 }]
+      ]
+    },
+    "Filter Qualifying Cases": {
+      "main": [
+        [{ "node": "Google Sheets - Append", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Brevard Scraper - Grok",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [-800, 300],
+      "id": "manual",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": true,
+            "actions": [
+              { "type": "wait", "milliseconds": 5000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "02/19/2026" },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/19/2026" },
+              { "type": "select", "selector": "#filterBalanceType", "value": "surplus" },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 10000 }
+            ],
+            "timeout": 120000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "firecrawl",
+      "name": "Firecrawl"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $json.data || {};\nconst html = data.markdown || data.text || '';\nif (html.length < 50) throw new Error('No data');\nconst prompt = `Extract from Brevard page:\\n${html.substring(0,8000)}\\n\\nFind ACTIVE surplus >= $25k. Output: {\"found\":true,\"cases\":[{\"Case Number\":\"\",\"Parcel Number\":\"\",\"Case Parties\":\"\",\"Property Address\":\"\",\"Surplus Remaining\":\"\"}]}`;\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "prep"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep",
+      "name": "Prep Grok"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "body": {"message": "={{$json.message}}", "model": "grok-3-fast"},
+        "options": {"timeout": 90000}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok",
+      "name": "Grok"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.response || '';\nlet p;\ntry { const m = raw.match(/{[\\s\\S]*}/); p = JSON.parse(m[0]); } catch(e) { p = {found:false}; }\nif (!p.found || !p.cases?.length) return [{json:{found:false}}];\nreturn p.cases.map(c => ({json:{...c,found:true}}));",
+        "functionName": "parse"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse",
+      "name": "Parse"
+    },
+    {
+      "parameters": {
+        "conditions": {"boolean": [{"value1":"={{$json.found}}","operation":"isTrue"}]}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if",
+      "name": "Check"
+    },
+    {
+      "parameters": {
+        "filePath": "D:\\share\\.vscode\\Brevard_With_Eval_Results.xlsx",
+        "operation": "read",
+        "sheetName": "Sheet1",
+        "options": {"firstRowAsHeader": true}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [400, 300],
+      "id": "read",
+      "name": "Read Excel"
+    },
+    {
+      "parameters": {
+        "jsCode": "const newRow = items[0].json;\nconst existing = items[1]?.json?.data || [];\nreturn [...existing, newRow].map(r => ({json:r}));",
+        "functionName": "combine"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [600, 300],
+      "id": "combine",
+      "name": "Combine"
+    },
+    {
+      "parameters": {
+        "filePath": "D:\\share\\.vscode\\Brevard_With_Eval_Results.xlsx",
+        "operation": "write",
+        "sheetName": "Sheet1",
+        "options": {"firstRowAsHeader": true}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [800, 300],
+      "id": "write",
+      "name": "Write Excel"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {"main": [[{"node":"Firecrawl","type":"main","index":0}]]},
+    "Firecrawl": {"main": [[{"node":"Prep Grok","type":"main","index":0}]]},
+    "Prep Grok": {"main": [[{"node":"Grok","type":"main","index":0}]]},
+    "Grok": {"main": [[{"node":"Parse","type":"main","index":0}]]},
+    "Parse": {"main": [[{"node":"Check","type":"main","index":0}]]},
+    "Check": {"main": [[], [{"node":"Read Excel","type":"main","index":0}]]},
+    "Read Excel": {"main": [[{"node":"Combine","type":"main","index":0}]]},
+    "Combine": {"main": [[{"node":"Write Excel","type":"main","index":0}]]}
+  }
+}

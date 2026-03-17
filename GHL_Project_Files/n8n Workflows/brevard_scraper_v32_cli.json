@@ -1,0 +1,113 @@
+{
+  "name": "Brevard Scraper v32 - CLI",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-800, 300],
+      "id": "manual-v32",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "command": "firecrawl scrape https://brevard.realtdm.com/public/cases/list --wait-for 10000 --format markdown --json",
+        "options": {
+          "executionTimeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "cli-v32",
+      "name": "Firecrawl CLI"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse CLI output\nconst output = $json.output || JSON.stringify($json);\nconsole.log('Output length:', output.length);\n\nconst data = output.includes('{') ? JSON.parse(output.match(/{[\\s\\S]*}/)[0]) : { data: { markdown: output } };\nconst markdown = data?.data?.markdown || data?.markdown || '';\n\nif (markdown.length < 50) {\n  throw new Error('No data returned');\n}\n\nconst prompt = `Extract from Brevard page:\\n${markdown.substring(0, 8000)}\\n\\nFind ACTIVE cases with surplus >= $25k. Output JSON: {\"found\":true,\"cases\":[{\"Case_Number\":\"\",\"Owner_Name\":\"\",\"Site_Address\":\"\",\"surplus_amount\":\"\",\"Status\":\"\"}]}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "prep"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep-v32",
+      "name": "Prepare"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message, model: $json.model }) }}",
+        "options": { "timeout": 90000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok-v32",
+      "name": "Grok"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.response || '';\nlet parsed;\ntry {\n  const m = raw.match(/```json[\\s\\S]*?```/) || raw.match(/{[\\s\\S]*}/);\n  parsed = JSON.parse(m ? m[0].replace(/```json/,'').replace(/```/,'') : m[0]);\n} catch (e) { parsed = {found:false,cases:[]}; }\nif (!parsed.found || !parsed.cases?.length) return [{json:{cases:[],found:false}}];\nreturn parsed.cases.map(c => ({json:{...c,found:true}}));",
+        "functionName": "parse"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse-v32",
+      "name": "Parse"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{ "value1": "={{$json.found===false}}", "operation": "isTrue" }]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if-v32",
+      "name": "Check"
+    },
+    {
+      "parameters": { "jsCode": "return [{json:{content:'# No Cases'}}];" },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 150],
+      "id": "none-v32",
+      "name": "None"
+    },
+    {
+      "parameters": {
+        "jsCode": "const c = items.map(i=>i.json);\nlet md = `# Brevard\\n\\n|Case|Owner|Address|Surplus|Status|\\n|----|-----|-------|--------|------|\\n`;\nc.forEach(x=>md+=`|${x.Case_Number||''}|${x.Owner_Name||''}|${x.Site_Address||''}|${x.surplus_amount||''}|${x.Status||''}|\\n`);\nreturn [{json:{content:md}}];" },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 400],
+      "id": "md-v32",
+      "name": "MD"
+    },
+    {
+      "parameters": {
+        "fileName": "C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md",
+        "options": { "overwrite": true }
+      },
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [600, 400],
+      "id": "write-v32",
+      "name": "Write"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {"main": [[{"node":"Firecrawl CLI","type":"main","index":0}]]},
+    "Firecrawl CLI": {"main": [[{"node":"Prepare","type":"main","index":0}]]},
+    "Prepare": {"main": [[{"node":"Grok","type":"main","index":0}]]},
+    "Grok": {"main": [[{"node":"Parse","type":"main","index":0}]]},
+    "Parse": {"main": [[{"node":"Check","type":"main","index":0}]]},
+    "Check": {"main": [[{"node":"None","type":"main","index":0}], [{"node":"MD","type":"main","index":0}]]},
+    "None": {"main": [[{"node":"Write","type":"main","index":0}]]},
+    "MD": {"main": [[{"node":"Write","type":"main","index":0}]]}
+  }
+}

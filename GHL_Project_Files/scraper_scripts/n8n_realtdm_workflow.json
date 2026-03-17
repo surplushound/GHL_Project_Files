@@ -1,0 +1,153 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "manual"
+      },
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "url", "value": "https://lee.realtdm.com" },
+            { "name": "url", "value": "https://brevard.realtdm.com" }
+          ]
+        }
+      },
+      "name": "Set URLs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "batchSize": 1
+      },
+      "name": "Split In Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "waitFor": "seconds",
+        "value": 2
+      },
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [840, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json[\"url\"] }}",
+        "mode": "crawl",
+        "extractionType": "structure",
+        "selectors": [
+          { "name": "Case Number", "selector": "..." },
+          { "name": "County", "selector": "..." },
+          { "name": "Parcel Number", "selector": "..." },
+          { "name": "Property Address", "selector": "..." },
+          { "name": "Sale Date", "selector": "..." },
+          { "name": "Sale Amount", "selector": "..." },
+          { "name": "Opening Bid", "selector": "..." },
+          { "name": "Redemption Amount", "selector": "..." },
+          { "name": "Surplus Amount", "selector": "..." },
+          { "name": "Parties/Owners", "selector": "..." },
+          { "name": "Document Links", "selector": "a[href*='SURPLUS_LETTER.pdf']" }
+        ],
+        "pagination": {
+          "enabled": true,
+          "nextPageSelector": "..." // Replace with actual selector
+        }
+      },
+      "name": "Firecrawl Scrape",
+      "type": "mendable-n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [1040, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Calculate Surplus, filter owners, threshold\nreturn items.map(item => {\n  const saleAmount = parseFloat(item.json['Sale Amount'] || 0);\n  const openingBid = parseFloat(item.json['Opening Bid'] || item.json['Judgment Amount'] || 0);\n  item.json['Surplus Amount'] = saleAmount - openingBid;\n  const owner = (item.json['Parties/Owners'] || '').toUpperCase();\n  const excludeKeywords = ['LLC', 'L.L.C.', 'INC', 'INC.', 'INCORPORATED', 'CORP', 'CORPORATION', 'TRUST', 'TR', 'LP', 'L.P.', 'EQUITY', 'CAPITAL', 'INVESTMENTS', 'BANK'];\n  item.json['IsExcludedOwner'] = excludeKeywords.some(k => owner.includes(k));\n  return item;\n});"
+      },
+      "name": "Process & Filter",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json[\"Surplus Amount\"] }}",
+              "operation": "larger",
+              "value2": 25000
+            }
+          ],
+          "boolean": [
+            {
+              "value1": "={{ $json[\"IsExcludedOwner\"] }}",
+              "operation": "isFalse"
+            }
+          ]
+        }
+      },
+      "name": "Filter Qualified Leads",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1440, 300]
+    },
+    {
+      "parameters": {
+        "sheetId": "YOUR_SHEET_ID",
+        "range": "Sheet1!A1",
+        "valueInputOption": "USER_ENTERED",
+        "data": [
+          {
+            "values": [
+              "={{ $json[\"Sale Date\"] }}",
+              "={{ $json[\"Case Number\"] }}",
+              "={{ $json[\"Surplus Amount\"] }}",
+              "={{ $json[\"Parties/Owners\"] }}",
+              "={{ $json[\"Property Address\"] }}",
+              "={{ $json[\"Document Links\"] }}",
+              "={{ $json[\"url\"] }}"
+            ]
+          }
+        ]
+      },
+      "name": "Google Sheets Output",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [1640, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Error handling: log and continue\nreturn items;"
+      },
+      "name": "Error Handler",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1040, 500]
+    }
+  ],
+  "connections": {
+    "Start": { "main": [[{ "node": "Set URLs", "type": "main", "index": 0 }]] },
+    "Set URLs": { "main": [[{ "node": "Split In Batches", "type": "main", "index": 0 }]] },
+    "Split In Batches": { "main": [[{ "node": "Wait", "type": "main", "index": 0 }]] },
+    "Wait": { "main": [[{ "node": "Firecrawl Scrape", "type": "main", "index": 0 }]] },
+    "Firecrawl Scrape": {
+      "main": [
+        [{ "node": "Process & Filter", "type": "main", "index": 0 }],
+        [{ "node": "Error Handler", "type": "main", "index": 0 }]
+      ]
+    },
+    "Process & Filter": { "main": [[{ "node": "Filter Qualified Leads", "type": "main", "index": 0 }]] },
+    "Filter Qualified Leads": { "main": [[{ "node": "Google Sheets Output", "type": "main", "index": 0 }]] }
+  }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "SRS Intake Pipeline",
+    "stages": [
+        "New SRS Case",
+        "OSINT Data Check",
+        "Initial Intake Review",
+        "Pending Verification",
+        "Intake Complete"
+    ]
+}

@@ -1,0 +1,57 @@
+﻿Field Name,Object,Folder,Placeholder / Group,Unique Key,,Description,,,Created On
+Claim ID,Opportunity,Claim Info,Enter unique claim number,,,Internal ID for tracking,,,
+County,Opportunity,Property Info,Clark,,,County name where claim originated,,,
+Auction Date,Opportunity,Claim Info,1/15/2025,{{opportunity.auction_date}},,Date of original auction,,,
+Surplus Amount,Opportunity,Financial,0,{{financial.surplus_amount}},,Total amount owed to claimant,,,
+Claimant's First Name,Contact,Claimant Info,John Doe,{{ claimant.first_name }},,Original property owner,,,
+Claimant's Last Name,Contact,Claimant Info,,{{ claimant.last_name }},,,,,
+Owners Name,Contact,Claimant Info,,{{ owners.last_name }},,,,,
+Claimants Address,Contact,Claimant Info,123 Main St,,,Owner’s address,,,
+Heir First Name,Contact,Claimant Info,Jane Smith,{{ heirs.first_name }},,Linked heir to the claimant,,,
+Heir Last Name,Contact,Claimant Info,,{{ heirs.last_name }},,Linked heir to the claimant,,,
+Heir Relation to Owner,Contact,Claimant Info,,{{ heirs.relation_to }},,Linked heir to the claimant,,,
+,,,,,,,,,
+Commission Rate,Dropdown,Finance,30%,{{financial.comission_rate}},,Select 10%–50%,,,
+Split Comission,Text,Finance,Contact,{{financial.split_comission},,Partner or co-claimant name,,,
+Last Name,Text,Contact,Contact,{{ contact.last_name }},,,,,11/10/2025 at 10:43 PM
+Personal Email,Text,Contact,Contact,{{ contact.email }},,,,,11/10/2025 at 10:43 PM
+Home Phone,Number,Contact,Contact,{{ contact.phone }},,,,,11/10/2025 at 10:43 PM
+Date Of Birth,Number,Contact,Contact,{{ contact.date_of_birth }},,,,,11/10/2025 at 10:43 PM
+Home County,text,Contact,Contact,{{ business.country }},,,,,11/10/2025 at 10:43 PM
+Street Address,text,Contact,Contact,{{ contact.address1 }},,,,,11/10/2025 at 10:43 PM
+Time Zone,number,Contact,General Info,{{ contact.timezone }},,,,,11/10/2025 at 10:43 PM
+Contact Type,text,Contact,Contact,{{ contact.type }},,,,,11/10/2025 at 10:43 PM
+Employer,text,Company,Company Info,{{ business.name }},,,,,11/10/2025 at 10:43 PM
+Work Phone,Number,Company,Company Info,{{ business.phone }},,,,,11/10/2025 at 10:43 PM
+,,,,,,,,,
+Business Email,text,Company,Company Info,{{ business.email }},,,,,11/10/2025 at 10:43 PM
+Company Website,text,Company,Company Info,{{ business.website }},,,,,11/10/2025 at 10:43 PM
+Business Address,text,Company,Company Info,{{ business.address }},,,,,11/10/2025 at 10:43 PM
+Business State,text,Company,Company Info,{{ business.state }},,,,,11/10/2025 at 10:43 PM
+Business  City,text,Company,Company Info,{{ business.city }},,,,,11/10/2025 at 10:43 PM
+Business Postal Code,number,Company,Company Info,{{ business.postalcode }},,,,,11/10/2025 at 10:43 PM
+Business Name,text,Company,Company Info,{{ contact.company_name }},,,,,11/10/2025 at 10:43 PM
+Street Address,text,Contact,Contact,{{ contact.address1 }},,,,,11/10/2025 at 10:43 PM
+Parcel City,number,Contact,Parcel Information,{{ contact.city }},,,,,11/10/2025 at 10:43 PM
+Parcel County,text,Contact,Parcel Information,{{ contact.country }},,,,,11/10/2025 at 10:43 PM
+Parcel State,text,Contact,Parcel Information,{{ contact.state }},,,,,11/10/2025 at 10:43 PM
+Parcel Postal Code,number,Contact,Parcel Information,{{ contact.postal_code }},,,,,11/10/2025 at 10:43 PM
+Opportunity Name,text,Opportunity Details,,{{ opportunity.name }},,,,,11/10/2025 at 10:43 PM
+Pipeline,text,Opportunity Details,,{{ opportunity.pipeline_id }},,,,,11/10/2025 at 10:43 PM
+Stage,text,Opportunity Details,,{{ opportunity.pipeline_stage_id }},,,,,11/10/2025 at 10:43 PM
+Status,text,Opportunity Details,,{{ opportunity.status }},,,,,11/10/2025 at 10:43 PM
+Claim Value,number,Opportunity Details,,{{ opportunity.monetary_value }},,,,,11/10/2025 at 10:43 PM
+Opportunity Owner,text,Opportunity Details,,{{ opportunity.assigned_to }},,,,,11/10/2025 at 10:43 PM
+Opportunity Source,text,Opportunity Details,,{{ opportunity.source }},,,,,11/10/2025 at 10:43 PM
+Lost Reason,Opportunity,Opportunity Details,,{{ opportunity.lost_reason }},,,,,11/10/2025 at 10:43 PM
+Opening Bid,Opportunity,Opportunity Details,,,,,,,
+Final Bid,Opportunity,Opportunity Details,,,,,,,
+Surplus Amount,Opportunity,Opportunity Details,,,,,,,
+Auction Date,Opportunity,Opportunity Details,,,,,,,
+Claims Final Date,Opportunity,Opportunity Details,,,,,,,
+Comission 10%,Opportunity,Financial Details,,,,,,,
+Comission 20%,Opportunity,Financial Details,,,,,,,
+Comission 30%,Opportunity,Financial Details,,,,,,,
+Comission 40%,Opportunity,Financial Details,,,,,,,
+Comission 50%,Opportunity,Financial Details,,,,,,,
+Commision Amount,Opportunity,Financial Details,,,,,,,

@@ -1,0 +1,116 @@
+{
+  "name": "Brevard Scraper v34 - CLI Command",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [-800, 300],
+      "id": "manual-v34",
+      "name": "When clicking 'Execute'"
+    },
+    {
+      "parameters": {
+        "command": "npx firecrawl scrape https://brevard.realtdm.com/public/cases/list --format markdown --json --wait-for 8000",
+        "options": {
+          "executionTimeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [-600, 300],
+      "id": "cli-v34",
+      "name": "Firecrawl CLI"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse CLI output\nconst output = $json.output || '';\n\nconsole.log('Output length:', output.length);\n\n// Try to extract JSON from output\nlet data;\ntry {\n  // Find JSON in output\n  const jsonMatch = output.match(/{[\\s\\S]*}/);\n  if (jsonMatch) {\n    data = JSON.parse(jsonMatch[0]);\n  }\n} catch (e) {\n  console.log('Parse error:', e.message);\n}\n\nconst markdown = data?.data?.markdown || data?.markdown || '';\n\nconsole.log('Markdown length:', markdown.length);\n\nif (markdown.length < 50) {\n  throw new Error('No data returned from CLI');\n}\n\nconst prompt = `Extract from Brevard surplus case page:\\n${markdown.substring(0, 8000)}\\n\\nFind ACTIVE cases with surplus >= $25k. Output: {\"found\":true,\"cases\":[{\"Case_Number\":\"\",\"Owner_Name\":\"\",\"Site_Address\":\"\",\"surplus_amount\":\"\",\"Status\":\"\"}]}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "prep"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300],
+      "id": "prep-v34",
+      "name": "Prepare"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "body": {
+          "message": "={{ $json.message }}",
+          "model": "grok-3-fast"
+        },
+        "options": { "timeout": 90000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-200, 300],
+      "id": "grok-v34",
+      "name": "Grok"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.response || '';\nlet p;\ntry {\n  const m = raw.match(/```json[\\s\\S]*?```/) || raw.match(/{[\\s\\S]*}/);\n  p = JSON.parse(m ? m[0].replace(/```json/,'').replace(/```/,'') : m[0]);\n} catch (e) { p = {found:false,cases:[]}; }\nif (!p.found || !p.cases?.length) return [{json:{cases:[],found:false}}];\nreturn p.cases.map(c => ({json:{...c,found:true}}));",
+        "functionName": "parse"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "id": "parse-v34",
+      "name": "Parse"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [{ "value1": "={{$json.found===false}}", "operation": "isTrue" }]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [200, 300],
+      "id": "if-v34",
+      "name": "Check"
+    },
+    {
+      "parameters": { "jsCode": "return [{json:{content:'# No Cases'}}];" },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 150],
+      "id": "none-v34",
+      "name": "None"
+    },
+    {
+      "parameters": {
+        "jsCode": "const c = items.map(i=>i.json);\nlet md = `# Brevard\\n\\n|Case|Owner|Address|Surplus|Status|\\n|----|-----|-------|--------|------|\\n`;\nc.forEach(x=>md+=`|${x.Case_Number||''}|${x.Owner_Name||''}|${x.Site_Address||''}|${x.surplus_amount||''}|${x.Status||''}|\\n`);\nreturn [{json:{content:md}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 400],
+      "id": "md-v34",
+      "name": "MD"
+    },
+    {
+      "parameters": {
+        "fileName": "C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md",
+        "options": { "overwrite": true }
+      },
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [600, 400],
+      "id": "write-v34",
+      "name": "Write"
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute'": {"main": [[{"node":"Firecrawl CLI","type":"main","index":0}]]},
+    "Firecrawl CLI": {"main": [[{"node":"Prepare","type":"main","index":0}]]},
+    "Prepare": {"main": [[{"node":"Grok","type":"main","index":0}]]},
+    "Grok": {"main": [[{"node":"Parse","type":"main","index":0}]]},
+    "Parse": {"main": [[{"node":"Check","type":"main","index":0}]]},
+    "Check": {"main": [[{"node":"None","type":"main","index":0}], [{"node":"MD","type":"main","index":0}]]},
+    "None": {"main": [[{"node":"Write","type":"main","index":0}]]},
+    "MD": {"main": [[{"node":"Write","type":"main","index":0}]]}
+  }
+}

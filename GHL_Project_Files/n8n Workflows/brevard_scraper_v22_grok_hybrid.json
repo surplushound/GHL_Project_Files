@@ -1,0 +1,202 @@
+{
+  "name": "Brevard Scraper v22 - Grok Hybrid (OPTIMAL)",
+  "nodes": [
+    {
+      "parameters": {
+        "availableInChat": true,
+        "agentName": "Brevard Scraper v22 - Grok",
+        "options": {
+          "allowFileUploads": false,
+          "welcomeMessage": "🔥 Brevard Scraper v22 - GROK HYBRID\n\nUses Grok (FREE) instead of OpenAI:\n1. Navigate to Brevard cases\n2. Set date filters\n3. Extract ALL qualifying cases\n\n**Low cost + AI extraction = BEST OPTION**",
+          "promptStarters": {
+            "values": [
+              {
+                "label": "▶️ Run with Grok (Free)",
+                "prompt": "Scrape ALL surplus cases from Brevard County using Grok for extraction."
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [-900, 200],
+      "id": "chat-trigger-v22",
+      "name": "When chat message received",
+      "webhookId": "v22-brevard-grok"
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": false,
+            "actions": [
+              { "type": "wait", "milliseconds": 5000 },
+              { "type": "scroll", "direction": "down", "amount": 300 },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "12/02/2025" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/08/2026" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": "#filterBalanceType" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": "#filterBalanceType option[value='surplus']" },
+              { "type": "wait", "milliseconds": 500 },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 15000 },
+              { "type": "scroll", "direction": "down", "amount": 500 },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "screenshot" }
+            ],
+            "mobile": false,
+            "waitFor": 15000,
+            "timeout": 180000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [-600, 200],
+      "id": "firecrawl-v22",
+      "name": "Firecrawl Browser"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format HTML for Grok extraction - ALL cases\nconst html = $json.data?.markdown ?? $json.data?.text ?? $json.data?.content ?? '';\n\nconst prompt = `You are extracting Brevard County surplus cases.\n\nExtract ALL cases from this page that match:\n- Status: ACTIVE\n- Surplus >= $25,000  \n- Owner: INDIVIDUAL (exclude: LLC, INC, CORP, TRUST, BANK, EQUITY, CAPITAL, COUNTY, CITY, STATE, FEDERAL)\n\nFor EACH qualifying case extract:\n- Case Number\n- Owner Name  \n- Property Address\n- Surplus Amount\n- Case Status\n\nOUTPUT as JSON ARRAY:\n{\n  \"found\": true,\n  \"cases\": [\n    {\n      \"Case_Number\": \"\",\n      \"Owner_Name\": \"\",\n      \"Site_Address\": \"\",\n      \"surplus_amount\": \"\",\n      \"Status\": \"\"\n    }\n  ]\n}\n\nIf no matches: {\"found\":false,\"cases\":[]}\n\nDATA:\\n${html.substring(0, 8000)}`;\n\nreturn { message: prompt, model: \"grok-3-fast\" };",
+        "functionName": "formatGrokPrompt"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-350, 200],
+      "id": "format-grok-v22",
+      "name": "Prepare Grok Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/ask",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.message, model: $json.model }) }}",
+        "options": { "timeout": 90000 }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-100, 200],
+      "id": "grok-v22",
+      "name": "Grok API (FREE)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Grok JSON response - handle all cases\nconst raw = $json.response ?? '';\nlet parsed;\n\ntry {\n  const jsonMatch = raw.match(/```json\\n?([\\s\\S]*?)\\n?```/) || raw.match(/{[\\s\\S]*}/);\n  const clean = jsonMatch ? jsonMatch[1] || jsonMatch[0] : raw;\n  parsed = JSON.parse(clean.trim());\n} catch (e) {\n  parsed = { found: false, cases: [], error: e.message };\n}\n\n// If no cases found\nif (!parsed.found || !parsed.cases || parsed.cases.length === 0) {\n  return [{ json: { cases: [], found: false, message: 'No qualifying cases' } }];\n}\n\n// Return each case as separate item\nreturn parsed.cases.map(c => ({ json: { ...c, found: true } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [150, 200],
+      "id": "parse-v22",
+      "name": "Parse ALL Cases"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.found === false }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [350, 200],
+      "id": "if-found-v22",
+      "name": "IF No Cases"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { message: 'No qualifying cases found', status: 'skipped' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [550, 100],
+      "id": "log-no-v22",
+      "name": "Log No Cases"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": "1y07nKOX5CU4KNg6RSwrjuQsbVAcRNLVhB0f5ImiNTSM",
+        "sheetName": "Brevard_With_Eval_Results",
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Case_Number": "={{ $json.Case_Number || '' }}",
+            "Owner_Name": "={{ $json.Owner_Name || '' }}",
+            "Site_Address": "={{ $json.Site_Address || '' }}",
+            "surplus_amount": "={{ $json.surplus_amount || '' }}",
+            "Status": "={{ $json.Status || '' }}",
+            "scrape_date": "={{ $now.toISO() }}",
+            "version": "v22_grok"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [550, 300],
+      "id": "gsheets-v22",
+      "name": "Google Sheets - Append"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Summary\nconst count = items.length;\nreturn [{ json: { \n  message: `Success! ${count} cases scraped with Grok`, \n  count: count,\n  status: 'success' \n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [750, 300],
+      "id": "summary-v22",
+      "name": "Success Summary"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [{ "node": "Firecrawl Browser", "type": "main", "index": 0 }]
+      ]
+    },
+    "Firecrawl Browser": {
+      "main": [
+        [{ "node": "Prepare Grok Prompt", "type": "main", "index": 0 }]
+      ]
+    },
+    "Prepare Grok Prompt": {
+      "main": [
+        [{ "node": "Grok API (FREE)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Grok API (FREE)": {
+      "main": [
+        [{ "node": "Parse ALL Cases", "type": "main", "index": 0 }]
+      ]
+    },
+    "Parse ALL Cases": {
+      "main": [
+        [{ "node": "IF No Cases", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF No Cases": {
+      "main": [
+        [{ "node": "Log No Cases", "type": "main", "index": 0 }],
+        [{ "node": "Google Sheets - Append", "type": "main", "index": 0 }]
+      ]
+    },
+    "Google Sheets - Append": {
+      "main": [
+        [{ "node": "Success Summary", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}

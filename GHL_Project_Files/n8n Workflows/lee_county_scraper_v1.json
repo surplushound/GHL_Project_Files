@@ -1,0 +1,123 @@
+{
+  "name": "Lee County RealTDM Scraper (Crawl4AI)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "saleDate",
+              "value": "02/24/2026"
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Set Search Params",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        450,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python \"c:\\Users\\fifty\\OneDrive\\GHL Project Files\\scraper scripts\\lee_scraper_crawl4ai.py\""
+      },
+      "id": "3",
+      "name": "Execute Scraper Script",
+      "type": "n8n-nodes-base.executeCommandLine",
+      "typeVersion": 1,
+      "position": [
+        650,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = JSON.parse($json.stdout);\nreturn results.map(r => ({ json: r }));"
+      },
+      "id": "4",
+      "name": "Parse JSON Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cases = items.map(i => i.json);\nconst date = $node[\"Set Search Params\"].json[\"saleDate\"];\nlet md = `# Lee County Surplus Cases\\n\\n**Date:** ${date}\\n**Total:** ${cases.length}\\n\\n| Case ID | Case # | Status |\\n|--------|--------|--------|\\n`;\ncases.forEach(c => {\n  md += `| ${c.caseId} | ${c.caseNumber} | ${c.status} |\\n`;\n});\nreturn [{ json: { markdown: md, totalResults: cases.length } }];"
+      },
+      "id": "5",
+      "name": "Prepare Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1050,
+        250
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Search Params",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Search Params": {
+      "main": [
+        [
+          {
+            "node": "Execute Scraper Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Scraper Script": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON Output": {
+      "main": [
+        [
+          {
+            "node": "Prepare Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

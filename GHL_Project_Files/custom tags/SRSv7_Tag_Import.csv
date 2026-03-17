@@ -1,0 +1,65 @@
+first_name,"tag_name,category,usage_notes,automation_trigger"
+placeholder,"intake-new,intake,New lead enters SRS intake pipeline,Starts intake workflow"
+placeholder,"intake-qualified,intake,Lead qualifies for claim review,Advances to skiptrace or claim type determination"
+placeholder,"intake-unqualified,intake,Lead disqualified,Ends workflow or moves to nurture"
+placeholder,"intake-osint-high,intake,High OSINT score,Triggers accelerated followup"
+placeholder,"intake-osint-low,intake,Low OSINT score,Triggers skiptrace workflow"
+placeholder,
+placeholder,"lead-facebook,lead,Lead originates from Facebook advertising,Sets source attribution"
+placeholder,"lead-average-score,lead,Average quality score for lead scoring,Used in lead grading logic"
+placeholder,
+placeholder,"client-active,client,Client is active in claim process,Enables contact sequences"
+placeholder,"client-closed,client,Client case is closed,Stops all automation"
+placeholder,"client-followup-needed,client,Client requires manual or automated follow-up,Triggers task or sequence"
+placeholder,
+placeholder,"followup-1st-email-sent,followup,First email outreach sent,Start wait timer"
+placeholder,"followup-1st-letter-sent,followup,First physical letter sent,Log outreach"
+placeholder,"followup-1st-sms-sent,followup,First SMS sent,Start SMS wait timer"
+placeholder,"followup-2nd-email-sent,followup,Second email sent,Escalation trigger"
+placeholder,"followup-2nd-letter-sent,followup,Second letter sent,Physical follow-up tracking"
+placeholder,"followup-2nd-sms-sent,followup,Second SMS sent,Escalation logic"
+placeholder,"followup-messenger-sent,followup,Messenger outreach completed,Social channel tracking"
+placeholder,
+placeholder,"claim-type-bankruptcy-surplus,claim_type,Claim originates from bankruptcy case,Reroutes to legal workflow"
+placeholder,"claim-type-mortgage-surplus,claim_type,Mortgage foreclosure surplus,Reroutes to mortgage workflow"
+placeholder,"claim-type-tax-deed-surplus,claim_type,Tax deed surplus,Reroutes to tax workflow"
+placeholder,"claim-type-unclaimed-state,claim_type,State unclaimed funds case,Reroutes to unclaimed workflow"
+placeholder,"claim-type-warrant-estate,claim_type,Warrant/estate claim,Reroutes to probate workflow"
+placeholder,
+placeholder,"claim-awaiting-docs,claim_stage,Waiting for client documents,Triggers doc-request automation"
+placeholder,"claim-docs-received,claim_stage,Documents received from client,Triggers packet building"
+placeholder,"claim-packet-ready,claim_stage,Packet prepared internally,Triggers review or sending sequence"
+placeholder,"claim-sent-county,claim_stage,Packet sent to county,Start county review timer"
+placeholder,"claim-in-review,claim_stage,County actively reviewing claim,Monitor status"
+placeholder,"claim-approved,claim_stage,Claim approved by county,Begin payment prep"
+placeholder,"claim-paid,claim_stage,Funds released to client,Trigger closing workflow"
+placeholder,"claim-closed,claim_stage,Case closed,End workflow"
+placeholder,
+placeholder,"docs-missing,docs,Missing required documents,Triggers client reminder"
+placeholder,"docs-notarized,docs,Documents notarized,Advances packet workflow"
+placeholder,"docs-requested,docs,Documents requested from client,Begin waiting cycle"
+placeholder,"docs-signed,docs,Documents signed,Move to notary or filing step"
+placeholder,"docs-received,docs,Documents received (general),General capture event"
+placeholder,"docs-received-client,docs,Docs received directly from client,Advance review"
+placeholder,"docs-received-notary,docs,Docs received from notary,Advance review"
+placeholder,"docs-sent-client,docs,Docs sent to client,Start client action timer"
+placeholder,"docs-sent-notary,docs,Docs sent to notary,Start notary action timer"
+placeholder,"docs-ready-filing,docs,Packet ready for filing,Triggers filing workflow"
+placeholder,"docs-filed-county,docs,Docs filed with county,System logs filing"
+placeholder,
+placeholder,"executor-located,executor,Executor identified in probate cases,Advance probate processing"
+placeholder,"executor-not-located,executor,Executor not yet identified,Trigger additional search"
+placeholder,
+placeholder,"county-clark,county,Clark County Nevada,Reroutes automations"
+placeholder,"county-duval,county,Duval County Florida,Reroutes automations"
+placeholder,"county-hillsborough,county,Hillsborough County Florida,Reroutes automations"
+placeholder,"county-lake,county,Lake County Florida,Reroutes automations"
+placeholder,"county-lee,county,Lee County Florida,Reroutes automations"
+placeholder,"county-miami-dade,county,Miami-Dade County Florida,Reroutes automations"
+placeholder,
+placeholder,"state-california,state,State jurisdiction routing,Reroutes according to state rules"
+placeholder,
+placeholder,
+placeholder,
+placeholder,
+placeholder,

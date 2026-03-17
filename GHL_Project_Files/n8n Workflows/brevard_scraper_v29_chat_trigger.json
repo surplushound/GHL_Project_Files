@@ -1,0 +1,175 @@
+{
+  "name": "Brevard Scraper v29 - Chat Trigger Like v19",
+  "nodes": [
+    {
+      "parameters": {
+        "availableInChat": true,
+        "agentName": "Brevard Scraper v29",
+        "options": {
+          "allowFileUploads": false,
+          "welcomeMessage": "🔥 Brevard Surplus Scraper - Click to run"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [-800, 300],
+      "id": "chat-v29",
+      "name": "When chat message received"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Scrape Brevard surplus cases for 02/19/2026",
+        "options": {
+          "systemMessage": "You are a Brevard County surplus case extraction agent.\n\nTASK: Scrape surplus cases from https://brevard.realtdm.com/public/cases/list\n\nFilters:\n- Sale Date: 02/19/2026\n- Balance Type: Surplus\n\nCall the Firecrawl tool to scrape the page with these actions:\n1. Wait for page load\n2. Fill date filters (start: 02/19/2026, stop: 02/19/2026)\n3. Select 'surplus' balance type\n4. Submit filters\n5. Extract case data\n\nFrom the results, extract cases matching:\n- Status: ACTIVE\n- Surplus >= $25,000\n- Owner: Individual (no LLC, INC, CORP, TRUST)\n\nOutput the cases as JSON array with: Case_Number, Owner_Name, Site_Address, surplus_amount, Status\n\nIf no cases match: {\"found\":false}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [-500, 300],
+      "id": "agent-v29",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [-500, 450],
+      "id": "memory-v29",
+      "name": "Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list"
+        },
+        "builtInTools": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [-700, 300],
+      "id": "openai-v29",
+      "name": "OpenAI Chat"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Browser scraper for Brevard County",
+        "operation": "scrape",
+        "url": "https://brevard.realtdm.com/public/cases/list",
+        "scrapeOptions": {
+          "options": {
+            "onlyMainContent": false,
+            "actions": [
+              { "type": "wait", "milliseconds": 8000 },
+              { "type": "click", "selector": ".btn-hide-disclaimer", "optional": true },
+              { "type": "wait", "milliseconds": 2000 },
+              { "type": "write", "selector": "#filterSaleDateStart", "text": "02/19/2026" },
+              { "type": "write", "selector": "#filterSaleDateStop", "text": "02/19/2026" },
+              { "type": "select", "selector": "#filterBalanceType", "value": "surplus" },
+              { "type": "click", "selector": ".filters-submit" },
+              { "type": "wait", "milliseconds": 15000 }
+            ],
+            "timeout": 180000
+          }
+        }
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [-300, 200],
+      "id": "firecrawl-tool-v29",
+      "name": "Firecrawl Browser"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse AI response\nconst raw = $json.output ?? $json.text ?? '';\nlet parsed;\ntry {\n  parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;\n} catch (e) {\n  parsed = { found: false, cases: [] };\n}\n\nif (!parsed.found || !parsed.cases?.length) {\n  return [{ json: { cases: [], found: false } }];\n}\n\nreturn parsed.cases.map(c => ({ json: { ...c, found: true } }));",
+        "functionName": "parseResults"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-100, 300],
+      "id": "parse-v29",
+      "name": "Parse Results"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            { "value1": "={{ $json.found === false }}", "operation": "isTrue" }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [100, 300],
+      "id": "if-v29",
+      "name": "Check Found"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { content: '# No Cases\\nNo qualifying cases found.' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [300, 150],
+      "id": "none-v29",
+      "name": "No Cases"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cases = items.map(i => i.json);\nlet md = `# Brevard Surplus Cases\\n\\n**Date:** 02/19/2026\\n**Total:** ${cases.length}\\n\\n| Case # | Owner | Address | Surplus | Status |\\n|--------|-------|---------|---------|--------|\\n`;\ncases.forEach(c => {\n  md += `| ${c.Case_Number||''} | ${c.Owner_Name||''} | ${c.Site_Address||''} | ${c.surplus_amount||''} | ${c.Status||''} |\\n`;\n});\nreturn [{ json: { content: md } }];",
+        "functionName": "toMarkdown"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [300, 400],
+      "id": "md-v29",
+      "name": "To Markdown"
+    },
+    {
+      "parameters": {
+        "fileName": "C:\\Users\\fifty\\OneDrive\\GHL Project Files\\brevard_surplus_cases.md",
+        "options": { "overwrite": true }
+      },
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [500, 400],
+      "id": "write-v29",
+      "name": "Write File"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "Firecrawl Browser": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "OpenAI Chat": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "AI Agent": {
+      "main": [[{ "node": "Parse Results", "type": "main", "index": 0 }]]
+    },
+    "Parse Results": {
+      "main": [[{ "node": "Check Found", "type": "main", "index": 0 }]]
+    },
+    "Check Found": {
+      "main": [
+        [{ "node": "No Cases", "type": "main", "index": 0 }],
+        [{ "node": "To Markdown", "type": "main", "index": 0 }]
+      ]
+    },
+    "To Markdown": {
+      "main": [[{ "node": "Write File", "type": "main", "index": 0 }]]
+    }
+  }
+}

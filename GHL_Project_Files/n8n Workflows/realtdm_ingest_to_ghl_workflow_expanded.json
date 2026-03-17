@@ -1,0 +1,189 @@
+{
+  "name": "RealTDM_Ingest_to_GHL_Expanded",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Load JSON File",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "fileSelector": "*.json"
+      }
+    },
+    {
+      "id": "3",
+      "name": "CSV Fallback",
+      "type": "n8n-nodes-base.readBinaryFiles",
+      "typeVersion": 1,
+      "position": [
+        500,
+        500
+      ],
+      "parameters": {
+        "fileSelector": "*.csv"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Parse JSON",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "functionCode": "\nlet data;\ntry {\n  data = JSON.parse(Buffer.from(items[0].binary.data.data, 'base64').toString());\n} catch (e) {\n  return []; \n}\nif (!data.cases) return [];\nreturn data.cases.map(c => ({ json: c }));\n"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Normalize Case",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "functionCode": "\nitems.forEach(i => {\n  const c = i.json;\n  c.owner_name = c.owner_name?.trim();\n  c.address = c.address?.trim();\n  c.auction_date = c.auction_date || null;\n});\nreturn items;\n"
+      }
+    },
+    {
+      "id": "6",
+      "name": "Search Contact (GHL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        300
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/",
+        "method": "GET",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "7",
+      "name": "Route Existing or New",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [
+        1650,
+        300
+      ],
+      "parameters": {
+        "dataType": "boolean",
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.exists}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8",
+      "name": "Create Contact (GHL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1900,
+        200
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/",
+        "method": "POST",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "9",
+      "name": "Update Contact (GHL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1900,
+        400
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/",
+        "method": "PUT",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "10",
+      "name": "Apply Tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        300
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/contacts/tags/",
+        "method": "POST",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "11",
+      "name": "Create/Update Opportunity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        2500,
+        300
+      ],
+      "parameters": {
+        "url": "https://rest.gohighlevel.com/v1/opportunities/",
+        "method": "POST",
+        "authentication": "predefinedCredentialType"
+      }
+    },
+    {
+      "id": "12",
+      "name": "Log Success",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        250
+      ],
+      "parameters": {
+        "functionCode": "return [{ json: { status: 'success', case: $json } }];"
+      }
+    },
+    {
+      "id": "13",
+      "name": "Log Error",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        400
+      ],
+      "parameters": {
+        "functionCode": "return [{ json: { status: 'error', case: $json } }];"
+      }
+    }
+  ],
+  "connections": {}
+}

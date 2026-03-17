@@ -1,0 +1,3304 @@
+{
+  "name": "Successfully_tested_SRSv7_Ingestion+Pipeline _12_21_2025 Workflow A",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\n\nreturn [\n  {\n    json: {\n      locationId: \"OqBP9BsaLXC7zxJJao5o\", // ✅ HARD-CODED FROM BUSINESS PROFILE\n      contact: {\n        firstName: b.contact?.firstName ?? \"\",\n        lastName: b.contact?.lastName ?? \"\",\n        email: b.contact?.email ?? \"\",\n        phone: b.contact?.phone ?? \"\"\n      },\n      claim: b.claim ?? {},\n      source: b.source ?? \"SRSv7\"\n    }\n  }\n];\n\n\n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -5616,
+        11840
+      ],
+      "id": "e52ce814-f31b-4925-b0ae-d83d6d356590",
+      "name": "Normlize Node"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "394b99cd-bbe3-452d-9dd4-923ae1044459",
+              "name": "contactId",
+              "value": "= $json.contact.id",
+              "type": "string"
+            },
+            {
+              "id": "d7d639c2-e31c-4ecd-921b-b71fae677474",
+              "name": "locationid",
+              "value": "=$json.contact.locationId",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4256,
+        11200
+      ],
+      "id": "8d2e9767-d6ba-40db-9351-d078e60a5e62",
+      "name": "Upsert: Extract ContactId",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"ok\": true\n}\n",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -3888,
+        11808
+      ],
+      "id": "d27f28dc-f01c-42c3-b239-160a8cf2489c",
+      "name": "Respond to Webhook",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const contact = $json.contact ?? {};\n\nconst hasEmail = typeof contact.email === \"string\" && contact.email.trim() !== \"\";\nconst hasPhone = typeof contact.phone === \"string\" && contact.phone.trim() !== \"\";\n\nif (!hasEmail && !hasPhone) {\n  return [{\n    json: {\n      ...$json,\n      rejected: true,\n      reject_reason: \"Missing email and phone\"\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...$json,\n    rejected: false,\n    reject_reason: \"\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -5376,
+        11152
+      ],
+      "id": "b811793d-bf01-4fa0-a67a-b555ccdd5aac",
+      "name": "Jave script (Gate)"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.claimType }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cc1d862d-09e0-4251-9c5d-cd08489fdfe9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df0bd861-76f8-4c35-96a4-3d5c1751323a",
+                    "leftValue": "mortgage_foreclosure",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9dd1a1fe-f453-4f06-81ef-9983f7d4383c",
+                    "leftValue": "tax_surplus",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "baab5e91-e1b7-475a-b4dd-9049e49c6a32",
+                    "leftValue": "bankruptcy",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "05f21b1a-44ea-4f7c-8aa1-373ec91a7fef",
+                    "leftValue": "unclaimed_funds",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -3968,
+        11568
+      ],
+      "id": "cf41d585-b5eb-4db6-a810-588c67540845",
+      "name": "Route by Claim Type"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92c3beb1-82ec-4033-a28e-ab344c324039",
+              "leftValue": "={{ $json.rejected === true || $json.rejected === \"true\" }}\n\n",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5152,
+        11152
+      ],
+      "id": "fa57e4a8-3c8c-417c-aacd-040fc0b496ee",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4752,
+        11856
+      ],
+      "id": "3f984c31-faac-4664-a278-1a391fda569a",
+      "name": "Respond to Webhook5"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d8436d72-b66e-4166-933d-0224dc036e87",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -6016,
+        11840
+      ],
+      "id": "0f22a69f-164b-470a-9a37-f3cf87ba19e8",
+      "name": "Webhook",
+      "webhookId": "d8436d72-b66e-4166-933d-0224dc036e87"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "rejected",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "1663a818-4f5a-462d-8799-e1741cce1b94",
+              "name": "locationId",
+              "value": "={{$json.locationId}}",
+              "type": "string"
+            },
+            {
+              "id": "76e1e7e1-7989-473b-8954-5b88ae9a59c0",
+              "name": "source",
+              "value": "={{$json.source}}",
+              "type": "string"
+            },
+            {
+              "id": "e496e3b8-588e-4d96-b4a0-9f1a2ae925b9",
+              "name": "reject_reason",
+              "value": "={{$json.reject_reason || 'Rejected'}}",
+              "type": "string"
+            },
+            {
+              "id": "ea3bf1ef-3e13-46a9-abcc-2a11c68dcae3",
+              "name": "timestamp",
+              "value": "={{$now.toISO()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4928,
+        11248
+      ],
+      "id": "40d433e9-c1d3-45ec-bc0c-5500a584e829",
+      "name": "false_parameter_from_if"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 262790892,
+          "mode": "list",
+          "cachedResultName": "accepted",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit#gid=262790892"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "={{ JSON.stringify($json.contact) }}",
+            "claim": "={{ JSON.stringify($json.claim) }}",
+            "raw": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4704,
+        11344
+      ],
+      "id": "f4585090-fd4f-4691-832e-2a7b8ad9db9f",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kJ4XzMH7E4S5ptgc",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "accepted",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "id-3",
+              "name": "locationId",
+              "value": "={{ $json.locationId }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "contact",
+              "value": "={{ JSON.stringify($json.contact || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "claim",
+              "value": "={{ JSON.stringify($json.claim || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b222c2e-f6ad-4bfe-913b-b873cc6c113b",
+      "name": "Prepare Acceptance Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4992,
+        11632
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "accepted",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "=contact_json",
+            "claim": "=claim_json"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "85080999-29ec-4b79-a9fa-52c4c4e536e9",
+      "name": "Log Accepted to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4704,
+        10960
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cociOlJEl9CC7NBa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4480,
+        10960
+      ],
+      "id": "4bff39d0-a3e9-41b9-a740-d7e3539a98d4",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        9728
+      ],
+      "id": "54ec737b-23e0-4b0a-ab16-d14cd5b9e195",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\n\nreturn [\n  {\n    json: {\n      locationId: \"OqBP9BsaLXC7zxJJao5o\", // ✅ HARD-CODED FROM BUSINESS PROFILE\n      contact: {\n        firstName: b.contact?.firstName ?? \"\",\n        lastName: b.contact?.lastName ?? \"\",\n        email: b.contact?.email ?? \"\",\n        phone: b.contact?.phone ?? \"\"\n      },\n      claim: b.claim ?? {},\n      source: b.source ?? \"SRSv7\"\n    }\n  }\n];\n\n\n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4528,
+        21872
+      ],
+      "id": "e52ce814-f31b-4925-b0ae-d83d6d356590",
+      "name": "Normlize Node1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "394b99cd-bbe3-452d-9dd4-923ae1044459",
+              "name": "contactId",
+              "value": "= $json.contact.id",
+              "type": "string"
+            },
+            {
+              "id": "d7d639c2-e31c-4ecd-921b-b71fae677474",
+              "name": "locationid",
+              "value": "=$json.contact.locationId",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2448,
+        23056
+      ],
+      "id": "8d2e9767-d6ba-40db-9351-d078e60a5e62",
+      "name": "Upsert: Extract ContactId1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"ok\": true\n}\n",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -2112,
+        21808
+      ],
+      "id": "d27f28dc-f01c-42c3-b239-160a8cf2489c",
+      "name": "Respond to Webhook2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const contact = $json.contact ?? {};\n\nconst hasEmail = typeof contact.email === \"string\" && contact.email.trim() !== \"\";\nconst hasPhone = typeof contact.phone === \"string\" && contact.phone.trim() !== \"\";\n\nif (!hasEmail && !hasPhone) {\n  return [{\n    json: {\n      ...$json,\n      rejected: true,\n      reject_reason: \"Missing email and phone\"\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...$json,\n    rejected: false,\n    reject_reason: \"\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4304,
+        21872
+      ],
+      "id": "b811793d-bf01-4fa0-a67a-b555ccdd5aac",
+      "name": "Jave script (Gate)1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.claimType }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cc1d862d-09e0-4251-9c5d-cd08489fdfe9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df0bd861-76f8-4c35-96a4-3d5c1751323a",
+                    "leftValue": "mortgage_foreclosure",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9dd1a1fe-f453-4f06-81ef-9983f7d4383c",
+                    "leftValue": "tax_surplus",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "baab5e91-e1b7-475a-b4dd-9049e49c6a32",
+                    "leftValue": "bankruptcy",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "05f21b1a-44ea-4f7c-8aa1-373ec91a7fef",
+                    "leftValue": "unclaimed_funds",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2544,
+        21728
+      ],
+      "id": "cf41d585-b5eb-4db6-a810-588c67540845",
+      "name": "Route by Claim Type1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92c3beb1-82ec-4033-a28e-ab344c324039",
+              "leftValue": "={{ $json.rejected === true || $json.rejected === \"true\" }}\n\n",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -4080,
+        21872
+      ],
+      "id": "fa57e4a8-3c8c-417c-aacd-040fc0b496ee",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -3552,
+        21952
+      ],
+      "id": "3f984c31-faac-4664-a278-1a391fda569a",
+      "name": "Respond to Webhook6"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d8436d72-b66e-4166-933d-0224dc036e87",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -4752,
+        21872
+      ],
+      "id": "0f22a69f-164b-470a-9a37-f3cf87ba19e8",
+      "name": "Webhook1",
+      "webhookId": "d8436d72-b66e-4166-933d-0224dc036e87"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "rejected",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "1663a818-4f5a-462d-8799-e1741cce1b94",
+              "name": "locationId",
+              "value": "={{$json.locationId}}",
+              "type": "string"
+            },
+            {
+              "id": "76e1e7e1-7989-473b-8954-5b88ae9a59c0",
+              "name": "source",
+              "value": "={{$json.source}}",
+              "type": "string"
+            },
+            {
+              "id": "e496e3b8-588e-4d96-b4a0-9f1a2ae925b9",
+              "name": "reject_reason",
+              "value": "={{$json.reject_reason || 'Rejected'}}",
+              "type": "string"
+            },
+            {
+              "id": "ea3bf1ef-3e13-46a9-abcc-2a11c68dcae3",
+              "name": "timestamp",
+              "value": "={{$now.toISO()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3808,
+        22208
+      ],
+      "id": "40d433e9-c1d3-45ec-bc0c-5500a584e829",
+      "name": "false_parameter_from_if1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 262790892,
+          "mode": "list",
+          "cachedResultName": "accepted",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit#gid=262790892"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "={{ JSON.stringify($json.contact) }}",
+            "claim": "={{ JSON.stringify($json.claim) }}",
+            "raw": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3568,
+        22304
+      ],
+      "id": "f4585090-fd4f-4691-832e-2a7b8ad9db9f",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kJ4XzMH7E4S5ptgc",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "accepted",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "id-3",
+              "name": "locationId",
+              "value": "={{ $json.locationId }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "contact",
+              "value": "={{ JSON.stringify($json.contact || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "claim",
+              "value": "={{ JSON.stringify($json.claim || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b222c2e-f6ad-4bfe-913b-b873cc6c113b",
+      "name": "Prepare Acceptance Data1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3824,
+        21488
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "accepted",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "=contact_json",
+            "claim": "=claim_json"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "85080999-29ec-4b79-a9fa-52c4c4e536e9",
+      "name": "Log Accepted to Sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3600,
+        21376
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cociOlJEl9CC7NBa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -3552,
+        21696
+      ],
+      "id": "4bff39d0-a3e9-41b9-a740-d7e3539a98d4",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "text": "={{ JSON.stringify($json.claim) }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"source\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Source of the claim data: sheriff_clark_nv, trustee_npa, or trustee_nvlawnews\"\n\t\t},\n\t\t\"auction_type\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Type of auction: sheriff_judicial or trustee_nonjudicial\"\n\t\t},\n\t\t\"sale_date\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Date of the sale\"\n\t\t},\n\t\t\"sale_time\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Time of the sale\"\n\t\t},\n\t\t\"status\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Status of the auction\"\n\t\t},\n\t\t\"case_number\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Case number (for Sheriff sales)\"\n\t\t},\n\t\t\"address\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Property address\"\n\t\t},\n\t\t\"city\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"City\"\n\t\t},\n\t\t\"zip\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"ZIP code\"\n\t\t},\n\t\t\"apn\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Assessor Parcel Number\"\n\t\t},\n\t\t\"plaintiff\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Plaintiff name (optional)\"\n\t\t},\n\t\t\"defendant\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Defendant name (optional)\"\n\t\t},\n\t\t\"detail_url\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"URL where the data was obtained\"\n\t\t},\n\t\t\"portal_case_id\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Portal case ID if discovered\"\n\t\t},\n\t\t\"surplus_flag\": {\n\t\t\t\"type\": \"boolean\",\n\t\t\t\"description\": \"Whether surplus was detected\"\n\t\t},\n\t\t\"surplus_signals\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"JSON list of matching docket lines indicating surplus\"\n\t\t},\n\t\t\"documents\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"JSON list of documents with title, date, id, and link\"\n\t\t}\n\t}\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -2176,
+        22400
+      ],
+      "id": "54ec737b-23e0-4b0a-ab16-d14cd5b9e195",
+      "name": "Information Extractor1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "b69581d0-3845-451c-88d3-0f50cc7c565a",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -4016,
+        12192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\n\nreturn [\n  {\n    json: {\n      locationId: \"OqBP9BsaLXC7zxJJao5o\", // ✅ HARD-CODED FROM BUSINESS PROFILE\n      contact: {\n        firstName: b.contact?.firstName ?? \"\",\n        lastName: b.contact?.lastName ?? \"\",\n        email: b.contact?.email ?? \"\",\n        phone: b.contact?.phone ?? \"\"\n      },\n      claim: b.claim ?? {},\n      source: b.source ?? \"SRSv7\"\n    }\n  }\n];\n\n\n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4528,
+        21872
+      ],
+      "id": "e52ce814-f31b-4925-b0ae-d83d6d356590",
+      "name": "Normlize Node2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "394b99cd-bbe3-452d-9dd4-923ae1044459",
+              "name": "contactId",
+              "value": "= $json.contact.id",
+              "type": "string"
+            },
+            {
+              "id": "d7d639c2-e31c-4ecd-921b-b71fae677474",
+              "name": "locationid",
+              "value": "=$json.contact.locationId",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2448,
+        23056
+      ],
+      "id": "8d2e9767-d6ba-40db-9351-d078e60a5e62",
+      "name": "Upsert: Extract ContactId2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"ok\": true\n}\n",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -2112,
+        21808
+      ],
+      "id": "d27f28dc-f01c-42c3-b239-160a8cf2489c",
+      "name": "Respond to Webhook4",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const contact = $json.contact ?? {};\n\nconst hasEmail = typeof contact.email === \"string\" && contact.email.trim() !== \"\";\nconst hasPhone = typeof contact.phone === \"string\" && contact.phone.trim() !== \"\";\n\nif (!hasEmail && !hasPhone) {\n  return [{\n    json: {\n      ...$json,\n      rejected: true,\n      reject_reason: \"Missing email and phone\"\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...$json,\n    rejected: false,\n    reject_reason: \"\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -4304,
+        21872
+      ],
+      "id": "b811793d-bf01-4fa0-a67a-b555ccdd5aac",
+      "name": "Jave script (Gate)2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.claimType }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cc1d862d-09e0-4251-9c5d-cd08489fdfe9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df0bd861-76f8-4c35-96a4-3d5c1751323a",
+                    "leftValue": "mortgage_foreclosure",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9dd1a1fe-f453-4f06-81ef-9983f7d4383c",
+                    "leftValue": "tax_surplus",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "baab5e91-e1b7-475a-b4dd-9049e49c6a32",
+                    "leftValue": "bankruptcy",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "05f21b1a-44ea-4f7c-8aa1-373ec91a7fef",
+                    "leftValue": "unclaimed_funds",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2544,
+        21728
+      ],
+      "id": "cf41d585-b5eb-4db6-a810-588c67540845",
+      "name": "Route by Claim Type2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92c3beb1-82ec-4033-a28e-ab344c324039",
+              "leftValue": "={{ $json.rejected === true || $json.rejected === \"true\" }}\n\n",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -4080,
+        21872
+      ],
+      "id": "fa57e4a8-3c8c-417c-aacd-040fc0b496ee",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -3552,
+        21952
+      ],
+      "id": "3f984c31-faac-4664-a278-1a391fda569a",
+      "name": "Respond to Webhook7"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d8436d72-b66e-4166-933d-0224dc036e87",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -4752,
+        21872
+      ],
+      "id": "0f22a69f-164b-470a-9a37-f3cf87ba19e8",
+      "name": "Webhook2",
+      "webhookId": "d8436d72-b66e-4166-933d-0224dc036e87"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "rejected",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "1663a818-4f5a-462d-8799-e1741cce1b94",
+              "name": "locationId",
+              "value": "={{$json.locationId}}",
+              "type": "string"
+            },
+            {
+              "id": "76e1e7e1-7989-473b-8954-5b88ae9a59c0",
+              "name": "source",
+              "value": "={{$json.source}}",
+              "type": "string"
+            },
+            {
+              "id": "e496e3b8-588e-4d96-b4a0-9f1a2ae925b9",
+              "name": "reject_reason",
+              "value": "={{$json.reject_reason || 'Rejected'}}",
+              "type": "string"
+            },
+            {
+              "id": "ea3bf1ef-3e13-46a9-abcc-2a11c68dcae3",
+              "name": "timestamp",
+              "value": "={{$now.toISO()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3808,
+        22208
+      ],
+      "id": "40d433e9-c1d3-45ec-bc0c-5500a584e829",
+      "name": "false_parameter_from_if2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 262790892,
+          "mode": "list",
+          "cachedResultName": "accepted",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit#gid=262790892"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "={{ JSON.stringify($json.contact) }}",
+            "claim": "={{ JSON.stringify($json.claim) }}",
+            "raw": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3568,
+        22304
+      ],
+      "id": "f4585090-fd4f-4691-832e-2a7b8ad9db9f",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kJ4XzMH7E4S5ptgc",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "accepted",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "id-3",
+              "name": "locationId",
+              "value": "={{ $json.locationId }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "contact",
+              "value": "={{ JSON.stringify($json.contact || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "claim",
+              "value": "={{ JSON.stringify($json.claim || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b222c2e-f6ad-4bfe-913b-b873cc6c113b",
+      "name": "Prepare Acceptance Data2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3824,
+        21488
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "accepted",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "=contact_json",
+            "claim": "=claim_json"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "85080999-29ec-4b79-a9fa-52c4c4e536e9",
+      "name": "Log Accepted to Sheet2",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3600,
+        21376
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cociOlJEl9CC7NBa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -3552,
+        21696
+      ],
+      "id": "4bff39d0-a3e9-41b9-a740-d7e3539a98d4",
+      "name": "Respond to Webhook8"
+    },
+    {
+      "parameters": {
+        "text": "={{ JSON.stringify($json.claim) }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"source\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Source of the claim data: sheriff_clark_nv, trustee_npa, or trustee_nvlawnews\"\n\t\t},\n\t\t\"auction_type\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Type of auction: sheriff_judicial or trustee_nonjudicial\"\n\t\t},\n\t\t\"sale_date\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Date of the sale\"\n\t\t},\n\t\t\"sale_time\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Time of the sale\"\n\t\t},\n\t\t\"status\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Status of the auction\"\n\t\t},\n\t\t\"case_number\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Case number (for Sheriff sales)\"\n\t\t},\n\t\t\"address\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Property address\"\n\t\t},\n\t\t\"city\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"City\"\n\t\t},\n\t\t\"zip\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"ZIP code\"\n\t\t},\n\t\t\"apn\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Assessor Parcel Number\"\n\t\t},\n\t\t\"plaintiff\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Plaintiff name (optional)\"\n\t\t},\n\t\t\"defendant\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Defendant name (optional)\"\n\t\t},\n\t\t\"detail_url\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"URL where the data was obtained\"\n\t\t},\n\t\t\"portal_case_id\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"Portal case ID if discovered\"\n\t\t},\n\t\t\"surplus_flag\": {\n\t\t\t\"type\": \"boolean\",\n\t\t\t\"description\": \"Whether surplus was detected\"\n\t\t},\n\t\t\"surplus_signals\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"JSON list of matching docket lines indicating surplus\"\n\t\t},\n\t\t\"documents\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"JSON list of documents with title, date, id, and link\"\n\t\t}\n\t}\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -2176,
+        22400
+      ],
+      "id": "54ec737b-23e0-4b0a-ab16-d14cd5b9e195",
+      "name": "Information Extractor2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "b69581d0-3845-451c-88d3-0f50cc7c565a",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -4304,
+        11600
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\n\nreturn [\n  {\n    json: {\n      locationId: \"OqBP9BsaLXC7zxJJao5o\", // ✅ HARD-CODED FROM BUSINESS PROFILE\n      contact: {\n        firstName: b.contact?.firstName ?? \"\",\n        lastName: b.contact?.lastName ?? \"\",\n        email: b.contact?.email ?? \"\",\n        phone: b.contact?.phone ?? \"\"\n      },\n      claim: {\n        source: b.claim?.source ?? \"\",\n        auction_type: b.claim?.auction_type ?? \"\",\n        sale_date: b.claim?.sale_date ?? \"\",\n        sale_time: b.claim?.sale_time ?? \"\",\n        status: b.claim?.status ?? \"\",\n        case_number: b.claim?.case_number ?? \"\",\n        address: b.claim?.address ?? \"\",\n        city: b.claim?.city ?? \"\",\n        zip: b.claim?.zip ?? \"\",\n        apn: b.claim?.apn ?? \"\",\n        plaintiff: b.claim?.plaintiff ?? \"\",\n        defendant: b.claim?.defendant ?? \"\",\n        detail_url: b.claim?.detail_url ?? \"\",\n        portal_case_id: b.claim?.portal_case_id ?? \"\",\n        surplus_flag: b.claim?.surplus_flag ?? false,\n        surplus_signals: b.claim?.surplus_signals ?? [],\n        documents: b.claim?.documents ?? []\n      },\n      source: b.source ?? \"SRSv7\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -5648,
+        11920
+      ],
+      "id": "e52ce814-f31b-4925-b0ae-d83d6d356590",
+      "name": "Normlize Node3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "394b99cd-bbe3-452d-9dd4-923ae1044459",
+              "name": "contactId",
+              "value": "= $json.contact.id",
+              "type": "string"
+            },
+            {
+              "id": "d7d639c2-e31c-4ecd-921b-b71fae677474",
+              "name": "locationid",
+              "value": "=$json.contact.locationId",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4304,
+        12096
+      ],
+      "id": "8d2e9767-d6ba-40db-9351-d078e60a5e62",
+      "name": "Upsert: Extract ContactId3",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"ok\": true\n}\n",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4016,
+        11680
+      ],
+      "id": "d27f28dc-f01c-42c3-b239-160a8cf2489c",
+      "name": "Respond to Webhook9",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const contact = $json.contact ?? {};\n\nconst hasEmail = typeof contact.email === \"string\" && contact.email.trim() !== \"\";\nconst hasPhone = typeof contact.phone === \"string\" && contact.phone.trim() !== \"\";\n\nif (!hasEmail && !hasPhone) {\n  return [{\n    json: {\n      ...$json,\n      rejected: true,\n      reject_reason: \"Missing email and phone\"\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...$json,\n    rejected: false,\n    reject_reason: \"\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -5424,
+        11920
+      ],
+      "id": "b811793d-bf01-4fa0-a67a-b555ccdd5aac",
+      "name": "Jave script (Gate)3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.claimType }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cc1d862d-09e0-4251-9c5d-cd08489fdfe9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df0bd861-76f8-4c35-96a4-3d5c1751323a",
+                    "leftValue": "mortgage_foreclosure",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9dd1a1fe-f453-4f06-81ef-9983f7d4383c",
+                    "leftValue": "tax_surplus",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "baab5e91-e1b7-475a-b4dd-9049e49c6a32",
+                    "leftValue": "bankruptcy",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "05f21b1a-44ea-4f7c-8aa1-373ec91a7fef",
+                    "leftValue": "unclaimed_funds",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -4304,
+        11600
+      ],
+      "id": "cf41d585-b5eb-4db6-a810-588c67540845",
+      "name": "Route by Claim Type3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92c3beb1-82ec-4033-a28e-ab344c324039",
+              "leftValue": "={{ $json.rejected === true || $json.rejected === \"true\" }}\n\n",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5200,
+        11920
+      ],
+      "id": "fa57e4a8-3c8c-417c-aacd-040fc0b496ee",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4752,
+        11920
+      ],
+      "id": "3f984c31-faac-4664-a278-1a391fda569a",
+      "name": "Respond to Webhook10"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d8436d72-b66e-4166-933d-0224dc036e87",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -5872,
+        11920
+      ],
+      "id": "0f22a69f-164b-470a-9a37-f3cf87ba19e8",
+      "name": "Webhook3",
+      "webhookId": "d8436d72-b66e-4166-933d-0224dc036e87"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "rejected",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "1663a818-4f5a-462d-8799-e1741cce1b94",
+              "name": "locationId",
+              "value": "={{$json.locationId}}",
+              "type": "string"
+            },
+            {
+              "id": "76e1e7e1-7989-473b-8954-5b88ae9a59c0",
+              "name": "source",
+              "value": "={{$json.source}}",
+              "type": "string"
+            },
+            {
+              "id": "e496e3b8-588e-4d96-b4a0-9f1a2ae925b9",
+              "name": "reject_reason",
+              "value": "={{$json.reject_reason || 'Rejected'}}",
+              "type": "string"
+            },
+            {
+              "id": "ea3bf1ef-3e13-46a9-abcc-2a11c68dcae3",
+              "name": "timestamp",
+              "value": "={{$now.toISO()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4976,
+        12016
+      ],
+      "id": "40d433e9-c1d3-45ec-bc0c-5500a584e829",
+      "name": "false_parameter_from_if3"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 262790892,
+          "mode": "list",
+          "cachedResultName": "accepted",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit#gid=262790892"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "={{ JSON.stringify($json.contact) }}",
+            "claim": "={{ JSON.stringify($json.claim) }}",
+            "raw": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4752,
+        12112
+      ],
+      "id": "f4585090-fd4f-4691-832e-2a7b8ad9db9f",
+      "name": "Append row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kJ4XzMH7E4S5ptgc",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "accepted",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "id-3",
+              "name": "locationId",
+              "value": "={{ $json.locationId }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "contact",
+              "value": "={{ JSON.stringify($json.contact || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "claim",
+              "value": "={{ JSON.stringify($json.claim || {}) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b222c2e-f6ad-4bfe-913b-b873cc6c113b",
+      "name": "Prepare Acceptance Data3",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4976,
+        11728
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "accepted",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "=contact_json",
+            "claim": "=claim_json"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "85080999-29ec-4b79-a9fa-52c4c4e536e9",
+      "name": "Log Accepted to Sheet3",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4752,
+        11728
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cociOlJEl9CC7NBa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4528,
+        11648
+      ],
+      "id": "4bff39d0-a3e9-41b9-a740-d7e3539a98d4",
+      "name": "Respond to Webhook11"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\n\nreturn [\n  {\n    json: {\n      locationId: \"OqBP9BsaLXC7zxJJao5o\", // ✅ HARD-CODED FROM BUSINESS PROFILE\n      contact: {\n        firstName: b.contact?.firstName ?? \"\",\n        lastName: b.contact?.lastName ?? \"\",\n        email: b.contact?.email ?? \"\",\n        phone: b.contact?.phone ?? \"\"\n      },\n      claim: {\n        source: b.claim?.source ?? \"\",\n        auction_type: b.claim?.auction_type ?? \"\",\n        sale_date: b.claim?.sale_date ?? \"\",\n        sale_time: b.claim?.sale_time ?? \"\",\n        status: b.claim?.status ?? \"\",\n        case_number: b.claim?.case_number ?? \"\",\n        address: b.claim?.address ?? \"\",\n        city: b.claim?.city ?? \"\",\n        zip: b.claim?.zip ?? \"\",\n        apn: b.claim?.apn ?? \"\",\n        plaintiff: b.claim?.plaintiff ?? \"\",\n        defendant: b.claim?.defendant ?? \"\",\n        detail_url: b.claim?.detail_url ?? \"\",\n        portal_case_id: b.claim?.portal_case_id ?? \"\",\n        surplus_flag: b.claim?.surplus_flag ?? false,\n        surplus_signals: b.claim?.surplus_signals ?? [],\n        documents: b.claim?.documents ?? []\n      },\n      source: b.source ?? \"SRSv7\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -5648,
+        11840
+      ],
+      "id": "e52ce814-f31b-4925-b0ae-d83d6d356590",
+      "name": "Normlize Node4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "394b99cd-bbe3-452d-9dd4-923ae1044459",
+              "name": "contactId",
+              "value": "= $json.contact.id",
+              "type": "string"
+            },
+            {
+              "id": "d7d639c2-e31c-4ecd-921b-b71fae677474",
+              "name": "locationid",
+              "value": "=$json.contact.locationId",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4304,
+        11888
+      ],
+      "id": "8d2e9767-d6ba-40db-9351-d078e60a5e62",
+      "name": "Upsert: Extract ContactId4",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"ok\": true\n}\n",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4080,
+        11776
+      ],
+      "id": "d27f28dc-f01c-42c3-b239-160a8cf2489c",
+      "name": "Respond to Webhook12",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const contact = $json.contact ?? {};\n\nconst hasEmail = typeof contact.email === \"string\" && contact.email.trim() !== \"\";\nconst hasPhone = typeof contact.phone === \"string\" && contact.phone.trim() !== \"\";\n\nif (!hasEmail && !hasPhone) {\n  return [{\n    json: {\n      ...$json,\n      rejected: true,\n      reject_reason: \"Missing email and phone\"\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...$json,\n    rejected: false,\n    reject_reason: \"\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -5424,
+        11840
+      ],
+      "id": "b811793d-bf01-4fa0-a67a-b555ccdd5aac",
+      "name": "Jave script (Gate)4"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.claimType }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "cc1d862d-09e0-4251-9c5d-cd08489fdfe9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df0bd861-76f8-4c35-96a4-3d5c1751323a",
+                    "leftValue": "mortgage_foreclosure",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9dd1a1fe-f453-4f06-81ef-9983f7d4383c",
+                    "leftValue": "tax_surplus",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "baab5e91-e1b7-475a-b4dd-9049e49c6a32",
+                    "leftValue": "bankruptcy",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "05f21b1a-44ea-4f7c-8aa1-373ec91a7fef",
+                    "leftValue": "unclaimed_funds",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -4304,
+        11600
+      ],
+      "id": "cf41d585-b5eb-4db6-a810-588c67540845",
+      "name": "Route by Claim Type4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "92c3beb1-82ec-4033-a28e-ab344c324039",
+              "leftValue": "={{ $json.rejected === true || $json.rejected === \"true\" }}\n\n",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -5200,
+        11840
+      ],
+      "id": "fa57e4a8-3c8c-417c-aacd-040fc0b496ee",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4752,
+        11840
+      ],
+      "id": "3f984c31-faac-4664-a278-1a391fda569a",
+      "name": "Respond to Webhook13"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "d8436d72-b66e-4166-933d-0224dc036e87",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -5872,
+        11840
+      ],
+      "id": "0f22a69f-164b-470a-9a37-f3cf87ba19e8",
+      "name": "Webhook4",
+      "webhookId": "d8436d72-b66e-4166-933d-0224dc036e87"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "rejected",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "1663a818-4f5a-462d-8799-e1741cce1b94",
+              "name": "locationId",
+              "value": "={{$json.locationId}}",
+              "type": "string"
+            },
+            {
+              "id": "76e1e7e1-7989-473b-8954-5b88ae9a59c0",
+              "name": "source",
+              "value": "={{$json.source}}",
+              "type": "string"
+            },
+            {
+              "id": "e496e3b8-588e-4d96-b4a0-9f1a2ae925b9",
+              "name": "reject_reason",
+              "value": "={{$json.reject_reason || 'Rejected'}}",
+              "type": "string"
+            },
+            {
+              "id": "ea3bf1ef-3e13-46a9-abcc-2a11c68dcae3",
+              "name": "timestamp",
+              "value": "={{$now.toISO()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4976,
+        11936
+      ],
+      "id": "40d433e9-c1d3-45ec-bc0c-5500a584e829",
+      "name": "false_parameter_from_if4"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 262790892,
+          "mode": "list",
+          "cachedResultName": "accepted",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit#gid=262790892"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "={{ JSON.stringify($json.contact) }}",
+            "claim": "={{ JSON.stringify($json.claim) }}",
+            "raw": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4752,
+        12032
+      ],
+      "id": "f4585090-fd4f-4691-832e-2a7b8ad9db9f",
+      "name": "Append row in sheet4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kJ4XzMH7E4S5ptgc",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "accepted",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "id-3",
+              "name": "locationId",
+              "value": "={{ $json.locationId }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "contact",
+              "value": "={{ $json.contact }}",
+              "type": "object"
+            },
+            {
+              "id": "id-6",
+              "name": "claim",
+              "value": "={{ $json.claim }}",
+              "type": "object"
+            },
+            {
+              "id": "id-7",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b222c2e-f6ad-4bfe-913b-b873cc6c113b",
+      "name": "Prepare Acceptance Data4",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4976,
+        11648
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8",
+          "mode": "list",
+          "cachedResultName": "SRSv7_ingestion_pipeline sub-workflow_rejecting/accepting_queue ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_zhUAw43h64prJi_R4Gm4u21vk7hHG6B5a48_INIgy8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "accepted",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "source": "={{ $json.source }}",
+            "locationId": "={{ $json.locationId }}",
+            "contact": "={{ $json.contact }}",
+            "claim": "={{ $json.claim }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "locationId",
+              "displayName": "locationId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "claim",
+              "displayName": "claim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "raw",
+              "displayName": "raw",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "85080999-29ec-4b79-a9fa-52c4c4e536e9",
+      "name": "Log Accepted to Sheet4",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -4752,
+        11648
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cociOlJEl9CC7NBa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -4528,
+        11648
+      ],
+      "id": "4bff39d0-a3e9-41b9-a740-d7e3539a98d4",
+      "name": "Respond to Webhook14"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Normlize Node": {
+      "main": [
+        [
+          {
+            "node": "Jave script (Gate)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert: Extract ContactId": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jave script (Gate)": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Claim Type": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Prepare Acceptance Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "false_parameter_from_if",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normlize Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "false_parameter_from_if": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Acceptance Data": {
+      "main": [
+        [
+          {
+            "node": "Log Accepted to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Accepted to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Route by Claim Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "0afe317a-d601-4d74-bd2c-2ce9f30b1654",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b8794ba2e473dd8e6fb98179c6686dc2bb6b7324010a0606458e416547268de9"
+  },
+  "id": "eJSiRQYwbjm1HBpH",
+  "tags": []
+}
