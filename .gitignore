@@ -206,6 +206,7 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 *.har
 *.htm
@@ -217,3 +218,5 @@ __marimo__/
 node_modules/
 =======
 >>>>>>> f686e6406764a9b7c818dfcd95b572b6fb1009cb
+=======
+>>>>>>> 5a82614bc680f8dd2c28ea63c4b1085ab368a648
