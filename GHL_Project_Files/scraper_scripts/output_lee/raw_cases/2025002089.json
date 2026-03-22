@@ -1,0 +1,128 @@
+{
+  "case_id": "85404",
+  "case_number": "2025002089",
+  "filed_date": "11/04/2025",
+  "parcel": "25-43-23-C1-02327.A020",
+  "sale_date": "01/13/2026",
+  "surplus": "$33.68",
+  "parties": [
+    {
+      "name": "CITY FLORIDA LAND INC.",
+      "role": "APPLICANT",
+      "street": "5401 COLLINS AVENUE APT. 208",
+      "city": "MIAMI BEACH",
+      "state": "FL",
+      "zip": "33140"
+    },
+    {
+      "name": "TISSA INVESTMENTS LLC",
+      "role": "OWNER",
+      "street": "6731 BROMWICH LN #7",
+      "city": "RALEIGH",
+      "state": "NC",
+      "zip": "27607"
+    },
+    {
+      "name": "TISSA INVESTMENTS, LLC",
+      "role": "OWNER",
+      "street": "733 STACKHURST WAY",
+      "city": "WAKE FOREST",
+      "state": "NC",
+      "zip": "27587"
+    },
+    {
+      "name": "FARUK ISSA",
+      "role": "PRIOR PAYER",
+      "street": "138 E 112TH ST APT 3D",
+      "city": "NEW YORK",
+      "state": "NY",
+      "zip": "10029"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10339011",
+      "name": ""
+    },
+    {
+      "id": "10339005",
+      "name": ""
+    },
+    {
+      "id": "10331035",
+      "name": ""
+    },
+    {
+      "id": "10328719",
+      "name": ""
+    },
+    {
+      "id": "10254550",
+      "name": ""
+    },
+    {
+      "id": "10124989",
+      "name": ""
+    },
+    {
+      "id": "10095800",
+      "name": ""
+    },
+    {
+      "id": "10092606",
+      "name": ""
+    },
+    {
+      "id": "10092564",
+      "name": ""
+    },
+    {
+      "id": "10091929",
+      "name": ""
+    },
+    {
+      "id": "10091907",
+      "name": ""
+    },
+    {
+      "id": "10091623",
+      "name": ""
+    },
+    {
+      "id": "10091602",
+      "name": ""
+    },
+    {
+      "id": "10065267",
+      "name": ""
+    },
+    {
+      "id": "10063700",
+      "name": ""
+    },
+    {
+      "id": "10063228",
+      "name": ""
+    },
+    {
+      "id": "10063227",
+      "name": ""
+    },
+    {
+      "id": "10063226",
+      "name": ""
+    },
+    {
+      "id": "10063225",
+      "name": ""
+    }
+  ]
+}

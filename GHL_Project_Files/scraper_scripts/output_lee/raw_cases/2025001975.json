@@ -1,0 +1,144 @@
+{
+  "case_id": "85165",
+  "case_number": "2025001975",
+  "filed_date": "10/28/2025",
+  "parcel": "11-45-26-08-00080.0010",
+  "sale_date": "01/13/2026",
+  "surplus": "$16,688.78",
+  "parties": [
+    {
+      "name": "Cape Holdings Enterprises Inc",
+      "role": "APPLICANT",
+      "street": "12784 YACHT CLUB CIR",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33919"
+    },
+    {
+      "name": "PETER FOREMAN",
+      "role": "OWNER",
+      "street": "5830 SW 64TH AVE",
+      "city": "DAVIE",
+      "state": "FL",
+      "zip": "33314"
+    },
+    {
+      "name": "PETER FOREMAN",
+      "role": "OWNER",
+      "street": "2573 LANDFILL ROAD",
+      "city": "MT CROGAN",
+      "state": "SC",
+      "zip": "29727"
+    },
+    {
+      "name": "FLORIDA LANDMARK COMMUNITIES, ...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "C/O DANIELLE M. DAHL 145 CITY PLACE, SUITE 300",
+      "city": "PALM COAST",
+      "state": "FL",
+      "zip": "32164"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10338797",
+      "name": ""
+    },
+    {
+      "id": "10338796",
+      "name": ""
+    },
+    {
+      "id": "10330917",
+      "name": ""
+    },
+    {
+      "id": "10327769",
+      "name": ""
+    },
+    {
+      "id": "10254590",
+      "name": ""
+    },
+    {
+      "id": "10189324",
+      "name": ""
+    },
+    {
+      "id": "10189322",
+      "name": ""
+    },
+    {
+      "id": "10124894",
+      "name": ""
+    },
+    {
+      "id": "10095031",
+      "name": ""
+    },
+    {
+      "id": "10092492",
+      "name": ""
+    },
+    {
+      "id": "10092368",
+      "name": ""
+    },
+    {
+      "id": "10092339",
+      "name": ""
+    },
+    {
+      "id": "10092336",
+      "name": ""
+    },
+    {
+      "id": "10091831",
+      "name": ""
+    },
+    {
+      "id": "10091812",
+      "name": ""
+    },
+    {
+      "id": "10091189",
+      "name": ""
+    },
+    {
+      "id": "10091119",
+      "name": ""
+    },
+    {
+      "id": "10025049",
+      "name": ""
+    },
+    {
+      "id": "10022831",
+      "name": ""
+    },
+    {
+      "id": "10020467",
+      "name": ""
+    },
+    {
+      "id": "10020466",
+      "name": ""
+    },
+    {
+      "id": "10020465",
+      "name": ""
+    },
+    {
+      "id": "10020464",
+      "name": ""
+    }
+  ]
+}

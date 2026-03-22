@@ -1,0 +1,200 @@
+{
+  "case_id": "84985",
+  "case_number": "2025001899",
+  "filed_date": "10/21/2025",
+  "parcel": "12-46-24-13-00000.0640",
+  "sale_date": "01/13/2026",
+  "surplus": "$17,303.47",
+  "parties": [
+    {
+      "name": "Ram Tax Lien Fund LP RTLF-FL L...hover to see full name",
+      "role": "APPLICANT",
+      "street": "PO BOX 8401",
+      "city": "CAROL STREAM",
+      "state": "IL",
+      "zip": "60197"
+    },
+    {
+      "name": "CORINNE J. DRUSO",
+      "role": "OWNER",
+      "street": "17656 VILLAGE INLET CT",
+      "city": "FT. MYERS",
+      "state": "FL",
+      "zip": "33908"
+    },
+    {
+      "name": "JANINE C. WILKINSON REVOCABLE ...hover to see full name",
+      "role": "OWNER",
+      "street": "JANINE C. WILKINSON, TRUSTEE 17656 VILLAGE INLET COURT",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33908"
+    },
+    {
+      "name": "ISLAND PARK COMMUNITY ASSOCIAT...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "C/O PEGASUS PROPERTY MANAGEMENT 8840 TERRENE CT #102",
+      "city": "BONITA SPRINGS",
+      "state": "FL",
+      "zip": "34135"
+    },
+    {
+      "name": "ANDREWS LAND MANAGEMENT, LLC",
+      "role": "LIEN HOLDER",
+      "street": "5389 N NOB HILL RD",
+      "city": "SUNRISE",
+      "state": "FL",
+      "zip": "33351"
+    },
+    {
+      "name": "ANDREWS LAND MANAGEMENT, LLC",
+      "role": "LIEN HOLDER",
+      "street": "DONALD G. PETERSON, ESQ. YARNELL & PETERSON, P.A. 3431 PINE RIDGE ROAD, SUITE 101",
+      "city": "NAPLES",
+      "state": "FL",
+      "zip": "34109"
+    },
+    {
+      "name": "ISLAND PARK VILLAGE, SECTION I...hover to see full name",
+      "role": "LIEN HOLDER",
+      "street": "C/O RAL RESORT & PROPERTY MANAGEMENT, INC. 17810 SAN CARLOS BLVD",
+      "city": "FORT MYERS BEACH",
+      "state": "FL",
+      "zip": "33931"
+    },
+    {
+      "name": "ISLAND PARK VILLAGE, SECTION I...hover to see full name",
+      "role": "LIEN HOLDER",
+      "street": "LELAND W. WILSON, ESQ. ASSOCIATION LEGAL SERVICES, LLC 12600 WORLD PLAZA LN #63",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33907"
+    },
+    {
+      "name": "MAGDELAINA HAGAR, REGISTERED A...hover to see full name",
+      "role": "LIEN HOLDER",
+      "street": "C/O RAL RESORT & PROPERTY MANAGEMENT, INC. 17810 SAN CARLOS BLVD",
+      "city": "FORT MYERS BEACH",
+      "state": "FL",
+      "zip": "33931"
+    },
+    {
+      "name": "MIDLAND CREDIT MANAGEMENT, INC...hover to see full name",
+      "role": "LIEN HOLDER",
+      "street": "350 CAMINO DE LA REINA SUITE 100",
+      "city": "SAN DIEGO",
+      "state": "CA",
+      "zip": "92108"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10503728",
+      "name": ""
+    },
+    {
+      "id": "10410040",
+      "name": ""
+    },
+    {
+      "id": "10338765",
+      "name": ""
+    },
+    {
+      "id": "10338761",
+      "name": ""
+    },
+    {
+      "id": "10330904",
+      "name": ""
+    },
+    {
+      "id": "10327727",
+      "name": ""
+    },
+    {
+      "id": "10254629",
+      "name": ""
+    },
+    {
+      "id": "10166383",
+      "name": ""
+    },
+    {
+      "id": "10166382",
+      "name": ""
+    },
+    {
+      "id": "10124814",
+      "name": ""
+    },
+    {
+      "id": "10094485",
+      "name": ""
+    },
+    {
+      "id": "10092298",
+      "name": ""
+    },
+    {
+      "id": "10092246",
+      "name": ""
+    },
+    {
+      "id": "10092148",
+      "name": ""
+    },
+    {
+      "id": "10092141",
+      "name": ""
+    },
+    {
+      "id": "10091783",
+      "name": ""
+    },
+    {
+      "id": "10091689",
+      "name": ""
+    },
+    {
+      "id": "10090909",
+      "name": ""
+    },
+    {
+      "id": "10090873",
+      "name": ""
+    },
+    {
+      "id": "9985166",
+      "name": ""
+    },
+    {
+      "id": "9982288",
+      "name": ""
+    },
+    {
+      "id": "9976963",
+      "name": ""
+    },
+    {
+      "id": "9976962",
+      "name": ""
+    },
+    {
+      "id": "9976961",
+      "name": ""
+    },
+    {
+      "id": "9976960",
+      "name": ""
+    }
+  ]
+}

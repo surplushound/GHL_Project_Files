@@ -1,0 +1,192 @@
+{
+  "case_id": "82761",
+  "case_number": "2025000674",
+  "filed_date": "07/15/2025",
+  "parcel": "36-44-26-12-00112.0020",
+  "sale_date": "01/13/2026",
+  "surplus": "$16,090.67",
+  "parties": [
+    {
+      "name": "MARTIN PICO APOLLO GROUP HOLDI...hover to see full name",
+      "role": "APPLICANT",
+      "street": "8724 SW 72 ST NO. 363",
+      "city": "MIAMI",
+      "state": "FL",
+      "zip": "33173"
+    },
+    {
+      "name": "PETER FOREMAN",
+      "role": "OWNER",
+      "street": "5830 SW 64TH AVE",
+      "city": "DAVIE",
+      "state": "FL",
+      "zip": "33314"
+    },
+    {
+      "name": "PETER FOREMAN",
+      "role": "OWNER",
+      "street": "2573 LANDFILL ROAD",
+      "city": "MT. CROGAN",
+      "state": "SC",
+      "zip": "29727"
+    },
+    {
+      "name": "LEE COUNTY DEVELOPMENT SERVICE...hover to see full name",
+      "role": "GOVERNMENT",
+      "street": "PO BOX 398",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33902"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10338700",
+      "name": ""
+    },
+    {
+      "id": "10338686",
+      "name": ""
+    },
+    {
+      "id": "10330868",
+      "name": ""
+    },
+    {
+      "id": "10327655",
+      "name": ""
+    },
+    {
+      "id": "10254662",
+      "name": ""
+    },
+    {
+      "id": "10189284",
+      "name": ""
+    },
+    {
+      "id": "10124823",
+      "name": ""
+    },
+    {
+      "id": "10094369",
+      "name": ""
+    },
+    {
+      "id": "10092084",
+      "name": ""
+    },
+    {
+      "id": "10092070",
+      "name": ""
+    },
+    {
+      "id": "10092066",
+      "name": ""
+    },
+    {
+      "id": "10092063",
+      "name": ""
+    },
+    {
+      "id": "10090732",
+      "name": ""
+    },
+    {
+      "id": "10090725",
+      "name": ""
+    },
+    {
+      "id": "9827350",
+      "name": ""
+    },
+    {
+      "id": "9798358",
+      "name": ""
+    },
+    {
+      "id": "9740511",
+      "name": ""
+    },
+    {
+      "id": "9688142",
+      "name": ""
+    },
+    {
+      "id": "9670815",
+      "name": ""
+    },
+    {
+      "id": "9626291",
+      "name": ""
+    },
+    {
+      "id": "9574186",
+      "name": ""
+    },
+    {
+      "id": "9573437",
+      "name": ""
+    },
+    {
+      "id": "9573431",
+      "name": ""
+    },
+    {
+      "id": "9573408",
+      "name": ""
+    },
+    {
+      "id": "9573386",
+      "name": ""
+    },
+    {
+      "id": "9573221",
+      "name": ""
+    },
+    {
+      "id": "9573189",
+      "name": ""
+    },
+    {
+      "id": "9572991",
+      "name": ""
+    },
+    {
+      "id": "9572982",
+      "name": ""
+    },
+    {
+      "id": "9511233",
+      "name": ""
+    },
+    {
+      "id": "9509478",
+      "name": ""
+    },
+    {
+      "id": "9509027",
+      "name": ""
+    },
+    {
+      "id": "9509026",
+      "name": ""
+    },
+    {
+      "id": "9509025",
+      "name": ""
+    },
+    {
+      "id": "9509024",
+      "name": ""
+    }
+  ]
+}

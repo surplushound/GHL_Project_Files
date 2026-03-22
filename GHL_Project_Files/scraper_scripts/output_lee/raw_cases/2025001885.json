@@ -1,0 +1,164 @@
+{
+  "case_id": "84981",
+  "case_number": "2025001885",
+  "filed_date": "10/21/2025",
+  "parcel": "23-44-23-C4-01920.0050",
+  "sale_date": "01/13/2026",
+  "surplus": "$40,799.71",
+  "parties": [
+    {
+      "name": "Factory Direct Music Inc Ocean...hover to see full name",
+      "role": "APPLICANT",
+      "street": "780 NW 42ND AVE ATTEN: OCEAN / IVAN CASTANEDA",
+      "city": "MIAMI",
+      "state": "FL",
+      "zip": "33126"
+    },
+    {
+      "name": "KAMIKAN INVESTMENT LLC",
+      "role": "OWNER",
+      "street": "DARRIN R. SCHUTT, ESQ, REGISTERED AGENT 12601 NEW BRITTANY BLVD",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33907"
+    },
+    {
+      "name": "KAMIKAN INVESTMENT LLC",
+      "role": "OWNER",
+      "street": "3- CHOME-1-34 SAKURA",
+      "city": "AKITA",
+      "state": "",
+      "zip": "010-0042"
+    },
+    {
+      "name": "KAMIKAN INVESTMENT LLC",
+      "role": "OWNER",
+      "street": "3-1-34 SAKURA",
+      "city": "AKITA",
+      "state": "",
+      "zip": "010-0042"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10511095",
+      "name": ""
+    },
+    {
+      "id": "10382529",
+      "name": ""
+    },
+    {
+      "id": "10347337",
+      "name": ""
+    },
+    {
+      "id": "10343758",
+      "name": ""
+    },
+    {
+      "id": "10338758",
+      "name": ""
+    },
+    {
+      "id": "10338757",
+      "name": ""
+    },
+    {
+      "id": "10330903",
+      "name": ""
+    },
+    {
+      "id": "10327680",
+      "name": ""
+    },
+    {
+      "id": "10254620",
+      "name": ""
+    },
+    {
+      "id": "10189290",
+      "name": ""
+    },
+    {
+      "id": "10124812",
+      "name": ""
+    },
+    {
+      "id": "10097867",
+      "name": ""
+    },
+    {
+      "id": "10097866",
+      "name": ""
+    },
+    {
+      "id": "10094475",
+      "name": ""
+    },
+    {
+      "id": "10092194",
+      "name": ""
+    },
+    {
+      "id": "10092183",
+      "name": ""
+    },
+    {
+      "id": "10092165",
+      "name": ""
+    },
+    {
+      "id": "10092103",
+      "name": ""
+    },
+    {
+      "id": "10091679",
+      "name": ""
+    },
+    {
+      "id": "10091664",
+      "name": ""
+    },
+    {
+      "id": "10090892",
+      "name": ""
+    },
+    {
+      "id": "10090800",
+      "name": ""
+    },
+    {
+      "id": "9985131",
+      "name": ""
+    },
+    {
+      "id": "9982273",
+      "name": ""
+    },
+    {
+      "id": "9976944",
+      "name": ""
+    },
+    {
+      "id": "9976943",
+      "name": ""
+    },
+    {
+      "id": "9976942",
+      "name": ""
+    },
+    {
+      "id": "9976941",
+      "name": ""
+    }
+  ]
+}

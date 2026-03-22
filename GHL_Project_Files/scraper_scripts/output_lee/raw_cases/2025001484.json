@@ -1,0 +1,184 @@
+{
+  "case_id": "84520",
+  "case_number": "2025001484",
+  "filed_date": "09/30/2025",
+  "parcel": "31-44-27-18-00004.0019",
+  "sale_date": "01/13/2026",
+  "surplus": "$2,962.08",
+  "parties": [
+    {
+      "name": "Savvy FL LLC First Horizon Col...hover to see full name",
+      "role": "APPLICANT",
+      "street": "17962 FOXBOROUGH LN",
+      "city": "BOCA RATON",
+      "state": "FL",
+      "zip": "33496"
+    },
+    {
+      "name": "PATRICK VILUS",
+      "role": "OWNER",
+      "street": "3673 HIGH PINE DR",
+      "city": "CORAL SPRINGS",
+      "state": "FL",
+      "zip": "33065"
+    },
+    {
+      "name": "MARIE IMMACULEE CORIOLAN VILUS",
+      "role": "OWNER",
+      "street": "3673 HIGH PINE DR",
+      "city": "CORAL SPRINGS",
+      "state": "FL",
+      "zip": "33065"
+    },
+    {
+      "name": "SUNSET LAKE CONDOMINIUM ASSOCI...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "KNOX LEVINE, P.A., REGISTERED AGENT 36354 U.S. HWY 19 N.",
+      "city": "PALM HARBOUR",
+      "state": "FL",
+      "zip": "34684"
+    },
+    {
+      "name": "SUNSET LAKE CONDOMINIUM ASSOCI...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "C/O MYTOWN COMMUNITIES 2830 WINKLER AVE #101",
+      "city": "FT MYERS",
+      "state": "FL",
+      "zip": "33916"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10379734",
+      "name": ""
+    },
+    {
+      "id": "10356553",
+      "name": ""
+    },
+    {
+      "id": "10343564",
+      "name": ""
+    },
+    {
+      "id": "10338704",
+      "name": ""
+    },
+    {
+      "id": "10338702",
+      "name": ""
+    },
+    {
+      "id": "10330867",
+      "name": ""
+    },
+    {
+      "id": "10327675",
+      "name": ""
+    },
+    {
+      "id": "10302288",
+      "name": ""
+    },
+    {
+      "id": "10227063",
+      "name": ""
+    },
+    {
+      "id": "10227062",
+      "name": ""
+    },
+    {
+      "id": "10227061",
+      "name": ""
+    },
+    {
+      "id": "10227060",
+      "name": ""
+    },
+    {
+      "id": "10084545",
+      "name": ""
+    },
+    {
+      "id": "10029843",
+      "name": ""
+    },
+    {
+      "id": "10020396",
+      "name": ""
+    },
+    {
+      "id": "10020395",
+      "name": ""
+    },
+    {
+      "id": "9923738",
+      "name": ""
+    },
+    {
+      "id": "9923050",
+      "name": ""
+    },
+    {
+      "id": "9923045",
+      "name": ""
+    },
+    {
+      "id": "9923035",
+      "name": ""
+    },
+    {
+      "id": "9923028",
+      "name": ""
+    },
+    {
+      "id": "9922869",
+      "name": ""
+    },
+    {
+      "id": "9922865",
+      "name": ""
+    },
+    {
+      "id": "9922457",
+      "name": ""
+    },
+    {
+      "id": "9922435",
+      "name": ""
+    },
+    {
+      "id": "9886725",
+      "name": ""
+    },
+    {
+      "id": "9885851",
+      "name": ""
+    },
+    {
+      "id": "9877977",
+      "name": ""
+    },
+    {
+      "id": "9877972",
+      "name": ""
+    },
+    {
+      "id": "9877971",
+      "name": ""
+    },
+    {
+      "id": "9877970",
+      "name": ""
+    }
+  ]
+}

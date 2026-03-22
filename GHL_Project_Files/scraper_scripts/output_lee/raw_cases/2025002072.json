@@ -1,0 +1,184 @@
+{
+  "case_id": "85399",
+  "case_number": "2025002072",
+  "filed_date": "11/04/2025",
+  "parcel": "06-46-24-07-00000.0240",
+  "sale_date": "01/13/2026",
+  "surplus": "$866.93",
+  "parties": [
+    {
+      "name": "FIG 20, LLC FIG 20, LLC FBO SE...hover to see full name",
+      "role": "APPLICANT",
+      "street": "PO BOX 12225",
+      "city": "NEWARK",
+      "state": "NJ",
+      "zip": "07101-3411"
+    },
+    {
+      "name": "WILLIAM EARLE",
+      "role": "OWNER",
+      "street": "11220 BOMBAY LN",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33908"
+    },
+    {
+      "name": "WILLIAM EARLE",
+      "role": "OWNER",
+      "street": "4356 Agualinda Blvd",
+      "city": "Cape Coral",
+      "state": "FL",
+      "zip": "33914"
+    },
+    {
+      "name": "COASTAL ESTATES HOMEOWNERS ASS...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "4595 COCONUT LANE",
+      "city": "BOYNTON BEACH",
+      "state": "FL",
+      "zip": "33436"
+    },
+    {
+      "name": "COASTAL ESTATES HOMEOWNERS ASS...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "JUAN C VALDES, REGISTERED AGENT 5757 WATERFORD DISTRICT DRIVE SUITE 110",
+      "city": "MIAMI",
+      "state": "FL",
+      "zip": "33126"
+    },
+    {
+      "name": "FORD MOTOR CREDIT COMPANY LLC",
+      "role": "LIEN HOLDER",
+      "street": "C T CORPORATION SYSTEM, REGISTERED AGENT 1200 SOUTH PINE ISLAND ROAD",
+      "city": "PLANTATION",
+      "state": "FL",
+      "zip": "33324"
+    },
+    {
+      "name": "FORD MOTOR CREDIT COMPANY LLC",
+      "role": "LIEN HOLDER",
+      "street": "TAX DEPARTMENT, WHQ ROOM 612 ONE AMERICAN ROAD",
+      "city": "DEARBORN",
+      "state": "MI",
+      "zip": "48126"
+    },
+    {
+      "name": "FORD MOTOR CREDIT COMPANY, LLC",
+      "role": "LIEN HOLDER",
+      "street": "POST OFFICE BOX 6508",
+      "city": "MESA",
+      "state": "AZ",
+      "zip": "85216"
+    },
+    {
+      "name": "LEE COUNTY DEVELOPMENT SERVICE...hover to see full name",
+      "role": "GOVERNMENT",
+      "street": "PO BOX 398",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33902"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10338955",
+      "name": ""
+    },
+    {
+      "id": "10338954",
+      "name": ""
+    },
+    {
+      "id": "10330980",
+      "name": ""
+    },
+    {
+      "id": "10328633",
+      "name": ""
+    },
+    {
+      "id": "10254542",
+      "name": ""
+    },
+    {
+      "id": "10166531",
+      "name": ""
+    },
+    {
+      "id": "10145784",
+      "name": ""
+    },
+    {
+      "id": "10124960",
+      "name": ""
+    },
+    {
+      "id": "10095702",
+      "name": ""
+    },
+    {
+      "id": "10092656",
+      "name": ""
+    },
+    {
+      "id": "10092651",
+      "name": ""
+    },
+    {
+      "id": "10092621",
+      "name": ""
+    },
+    {
+      "id": "10092615",
+      "name": ""
+    },
+    {
+      "id": "10091867",
+      "name": ""
+    },
+    {
+      "id": "10091861",
+      "name": ""
+    },
+    {
+      "id": "10091620",
+      "name": ""
+    },
+    {
+      "id": "10091594",
+      "name": ""
+    },
+    {
+      "id": "10065252",
+      "name": ""
+    },
+    {
+      "id": "10063682",
+      "name": ""
+    },
+    {
+      "id": "10063208",
+      "name": ""
+    },
+    {
+      "id": "10063207",
+      "name": ""
+    },
+    {
+      "id": "10063206",
+      "name": ""
+    },
+    {
+      "id": "10063205",
+      "name": ""
+    }
+  ]
+}

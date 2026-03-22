@@ -1,0 +1,152 @@
+{
+  "case_id": "84991",
+  "case_number": "2025001936",
+  "filed_date": "10/21/2025",
+  "parcel": "36-43-24-20-0000G.0040",
+  "sale_date": "01/13/2026",
+  "surplus": "$55,004.69",
+  "parties": [
+    {
+      "name": "Ram Tax Lien Fund LP RTLF-FL L...hover to see full name",
+      "role": "APPLICANT",
+      "street": "PO BOX 8401",
+      "city": "CAROL STREAM",
+      "state": "IL",
+      "zip": "60197"
+    },
+    {
+      "name": "MYRNA KIDD",
+      "role": "OWNER",
+      "street": "7043 NEW POST DRIVE #4",
+      "city": "NORTH FORT MYERS",
+      "state": "FL",
+      "zip": "33917"
+    },
+    {
+      "name": "ESTATE OF MYRNA KIDD",
+      "role": "OWNER",
+      "street": "7043 NEW POST DR #4",
+      "city": "NORTH FORT MYERS",
+      "state": "FL",
+      "zip": "33917"
+    },
+    {
+      "name": "FOXMOOR CONDOMINIUM ASSOCIATIO...hover to see full name",
+      "role": "INTERESTED PARTY",
+      "street": "COMNPASS ROSE MANAGEMENT, REGISTERED AGENT 1010 NE 9TH ST",
+      "city": "CAPE CORAL",
+      "state": "FL",
+      "zip": "33909"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10382665",
+      "name": ""
+    },
+    {
+      "id": "10365666",
+      "name": ""
+    },
+    {
+      "id": "10338763",
+      "name": ""
+    },
+    {
+      "id": "10338755",
+      "name": ""
+    },
+    {
+      "id": "10330909",
+      "name": ""
+    },
+    {
+      "id": "10327729",
+      "name": ""
+    },
+    {
+      "id": "10254642",
+      "name": ""
+    },
+    {
+      "id": "10147813",
+      "name": ""
+    },
+    {
+      "id": "10147812",
+      "name": ""
+    },
+    {
+      "id": "10124853",
+      "name": ""
+    },
+    {
+      "id": "10094591",
+      "name": ""
+    },
+    {
+      "id": "10092351",
+      "name": ""
+    },
+    {
+      "id": "10092346",
+      "name": ""
+    },
+    {
+      "id": "10092313",
+      "name": ""
+    },
+    {
+      "id": "10092307",
+      "name": ""
+    },
+    {
+      "id": "10091719",
+      "name": ""
+    },
+    {
+      "id": "10091711",
+      "name": ""
+    },
+    {
+      "id": "10090996",
+      "name": ""
+    },
+    {
+      "id": "10090969",
+      "name": ""
+    },
+    {
+      "id": "9985231",
+      "name": ""
+    },
+    {
+      "id": "9982301",
+      "name": ""
+    },
+    {
+      "id": "9976987",
+      "name": ""
+    },
+    {
+      "id": "9976986",
+      "name": ""
+    },
+    {
+      "id": "9976985",
+      "name": ""
+    },
+    {
+      "id": "9976984",
+      "name": ""
+    }
+  ]
+}

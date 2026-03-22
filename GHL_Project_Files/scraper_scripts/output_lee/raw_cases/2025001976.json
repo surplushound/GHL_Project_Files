@@ -1,0 +1,148 @@
+{
+  "case_id": "85166",
+  "case_number": "2025001976",
+  "filed_date": "10/28/2025",
+  "parcel": "12-45-26-04-00033.0100",
+  "sale_date": "01/13/2026",
+  "surplus": "$16,664.05",
+  "parties": [
+    {
+      "name": "Cape Holdings Enterprises Inc",
+      "role": "APPLICANT",
+      "street": "12784 YACHT CLUB CIR",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33919"
+    },
+    {
+      "name": "PETER FOREMAN",
+      "role": "OWNER",
+      "street": "5830 SW 64TH AVE",
+      "city": "DAVIE",
+      "state": "FL",
+      "zip": "33314"
+    },
+    {
+      "name": "PETER FOREMAN",
+      "role": "OWNER",
+      "street": "2573 LANDFILL ROAD",
+      "city": "MT. CROGAN",
+      "state": "SC",
+      "zip": "29727"
+    },
+    {
+      "name": "ADK SOHO FUND L.P.",
+      "role": "INTERESTED PARTY",
+      "street": "C/O CTO TRS CRISP39 LLC 1140 N WILLIAMSON BLVD, SUITE 140",
+      "city": "DAYTONA BEACH",
+      "state": "FL",
+      "zip": "32114"
+    },
+    {
+      "name": "LEE COUNTY DEVELOPMENT SERVICE...hover to see full name",
+      "role": "GOVERNMENT",
+      "street": "PO BOX 398",
+      "city": "FORT MYERS",
+      "state": "FL",
+      "zip": "33902"
+    },
+    {
+      "name": "Board of County Commissioners",
+      "role": "BOCC",
+      "street": "P.O. Box 398",
+      "city": "Ft. Myers",
+      "state": "FL",
+      "zip": "33902"
+    }
+  ],
+  "documents": [
+    {
+      "id": "10338809",
+      "name": ""
+    },
+    {
+      "id": "10338803",
+      "name": ""
+    },
+    {
+      "id": "10330919",
+      "name": ""
+    },
+    {
+      "id": "10327770",
+      "name": ""
+    },
+    {
+      "id": "10254591",
+      "name": ""
+    },
+    {
+      "id": "10189344",
+      "name": ""
+    },
+    {
+      "id": "10124909",
+      "name": ""
+    },
+    {
+      "id": "10095050",
+      "name": ""
+    },
+    {
+      "id": "10092498",
+      "name": ""
+    },
+    {
+      "id": "10092369",
+      "name": ""
+    },
+    {
+      "id": "10092350",
+      "name": ""
+    },
+    {
+      "id": "10092340",
+      "name": ""
+    },
+    {
+      "id": "10091844",
+      "name": ""
+    },
+    {
+      "id": "10091729",
+      "name": ""
+    },
+    {
+      "id": "10091258",
+      "name": ""
+    },
+    {
+      "id": "10091126",
+      "name": ""
+    },
+    {
+      "id": "10025050",
+      "name": ""
+    },
+    {
+      "id": "10022838",
+      "name": ""
+    },
+    {
+      "id": "10020471",
+      "name": ""
+    },
+    {
+      "id": "10020470",
+      "name": ""
+    },
+    {
+      "id": "10020469",
+      "name": ""
+    },
+    {
+      "id": "10020468",
+      "name": ""
+    }
+  ]
+}
