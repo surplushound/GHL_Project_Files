@@ -1,0 +1,65 @@
+
+Request Method
+POST
+Status Code
+200 OK
+Remote Address
+52.21.221.96:443
+Referrer Policy
+strict-origin-when-cross-origin
+content-length
+28110
+content-type
+text/html;charset=UTF-8
+date
+Sat, 28 Mar 2026 08:55:42 GMT
+server
+Apache-Coyote/1.1
+:authority
+brevard.realtdm.com
+:method
+POST
+:path
+/public/cases/list
+:scheme
+https
+accept
+text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+accept-encoding
+gzip, deflate, br, zstd
+accept-language
+en-US,en;q=0.9,de;q=0.8
+cache-control
+max-age=0
+content-length
+308
+content-type
+application/x-www-form-urlencoded
+cookie
+cfid=147ae172-0e98-401a-ba3b-7c41045fe4e7; cftoken=0; JSESSIONID=28A221A6138C94670802BBCC6BB02800; AWSALB=92xBc1SvNAdD2m7Vl/A09eTbrQgksAHAf8UHR836WDLeQBxhaVNl1TasYSUSdlrZ1YBt5yMV8Mnrcj7mbBfgXV4tBLhlVDp60jQYwc1pg5BJFKyY9ZvPimGJQBU4; AWSALBCORS=92xBc1SvNAdD2m7Vl/A09eTbrQgksAHAf8UHR836WDLeQBxhaVNl1TasYSUSdlrZ1YBt5yMV8Mnrcj7mbBfgXV4tBLhlVDp60jQYwc1pg5BJFKyY9ZvPimGJQBU4
+dnt
+1
+origin
+https://brevard.realtdm.com
+priority
+u=0, i
+referer
+https://brevard.realtdm.com/public/cases/list
+sec-ch-ua
+"Chromium";v="146", "Not-A.Brand";v="24", "Google Chrome";v="146"
+sec-ch-ua-mobile
+?0
+sec-ch-ua-platform
+"Windows"
+sec-fetch-dest
+document
+sec-fetch-mode
+navigate
+sec-fetch-site
+same-origin
+sec-fetch-user
+?1
+upgrade-insecure-requests
+1
+user-agent
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36

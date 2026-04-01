@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ip-10-0-35-127 --> 
+<meta charset="utf-8">
+<title>realTDM : Brevard</title>
+<meta name="description" content="RealTDM - Effective tax deed management software providing multi-agency County access and internal process improvement. Streamlines administrative process whilst greatly increasing efficiencies of operation.">
+<meta name="author" content="Realauction.com, LLC">
+<base href="https://brevard.realtdm.com">
+<link href="includes/styles/bootstrap.min.css" rel="stylesheet">
+<link href="includes/styles/bootstrap-select.min.css" rel="stylesheet">
+<link href="includes/styles/jquery-ui-1.10.3.custom.min.css" rel="stylesheet" media="screen"/>
+<link href="includes/styles/main.css?v=1.0.68.001" rel="stylesheet" media="screen"/>
+<link href="includes/styles/custom/custom_v29.css" rel="stylesheet" media="screen"/>
+<link href="includes/styles/cases.css?v=1.0.68.001" rel="stylesheet">
+</head>
+<body>
+<div id="confirmModal" name="confirmModal" class="modal hide"></div>
+<div class="loading">
+<div class="loading-bar">
+<img id="loading-spinner" src="includes/images/global/loading-spinner.png"><br />
+<span class="loading-title">Request Processing</span>
+</div>
+</div>
+<div id="container" style="display:none;">
+<div id="basic-template">
+<a class="ui-notify-cross ui-notify-close" href="#">x</a>
+<h1>#{title}</h1>
+<p>#{text}</p>
+</div>
+</div>
+<div class="navbar navbar-fixed-top">
+<div id="siteHeader" class="public">
+<div class="container" id="publicHeader">
+<div id="publicHeaderCounty" class="pull-left">
+<div class="line1"><strong>Brevard</strong></div>
+<div class="line2"><strong>Clerk of Circuit Courts</strong></div>
+<div class="line3">Rachel M. Sadoff, Clerk of Circuit Courts</div>
+</div>
+<div id="publicHeaderInfo" class="pull-right">
+<div class="line1"><img src="includes/images/global/realtdm-logo-publicHeader.png" style="margin-top:-6px; margin-right:4px;" />REAL<strong>TDM</strong></div>
+<div class="line2"><strong>Tax Deed Search</strong></div>
+<div class="line3">Public Record</div>
+</div>
+</div>
+</div>
+</div>
+<div class="site-content public">
+<div class="container content-padding" id="something">
+<div class="information-box ">
+<table width="100%" border="0" cellpadding="10" cellspacing="0" align="center">
+<tr>
+<td class="information-box-values" width="12%">
+<button type="button" class="btn btn-back-to-case-list"><i class="icon icon-arrow-left"></i> Back</button>
+</td>
+<td class="information-box-values border-left" width="15%">
+<div class="information-box-labels">Tax Collector #</div>
+250352
+</td>
+<td class="information-box-values border-left" width="20%">
+<div class="information-box-labels">Applicant Number</div>
+3756511
+</td>
+<td class="information-box-values border-left" width="18%">
+<div class="information-box-labels">Case Number</div>
+250352
+</td>
+<td class="information-box-values border-left" width="20%">
+<div class="information-box-labels">Parcel Number</div>
+<span class="">
+<a href="https://www.bcpao.us/PropertySearch/##/parcel/2823886" target="_blank" id="propertyAppraiserLink" data-toggle="tooltip" data-placement="left" data-original-title="<strong>View on Property Appraiser's Site</strong><br />(link will open in a new window)"> 
+<i class="icon icon-share"></i> 2823886
+</a>
+</pan>
+</td>
+<td class="information-box-values border-left" width="15%">
+<div class="information-box-labels">Case Status</div>
+ACTIVE - SOLD BIDDER
+</td>
+</tr>
+</table>
+<div class="persistent-data-sub">
+<form name="printPopupForm" id="printPopupForm" target="_blank" action="public/cases/getCase" action="post">
+<input type="hidden" name="caseid" id="caseid" value="">
+<input type="hidden" name="parcelnumber" id="parcelnumber" value="">
+<input type="hidden" name="viewtype" id="viewtype" value="">
+</form>
+<table width="100%" border="0" cellpadding="10" cellspacing="0" align="center">
+<tr>
+<td width="33%" class="text-center link" data-info-popup="infoRedemption" data-toggle="tooltip" data-placement="bottom" data-original-title="Click for a breakdown of calculations<div class='muted text-small'>(info will open in a seperate window)</div>">
+<strong>Redemption Amount</strong>:
+<span class="information-box-labels">
+<span class="text-large">$1,004.12</span>
+<i class="icon-info-sign"></i>
+</span>
+<div id="infoRedemption" class="hide">
+<div class="modal-header">
+<span class="pull-right link" data-dismiss="modal"><i class="icon-white icon-remove"></i></span>
+Redemption Calculations
+</div>
+<div class="modal-body modal-body-condensed">
+<table class="table">
+<tr>
+<td>TDA_TC_CERTTOT</td>
+<td width="100%"><strong>Total of all Certificates in Applicant's Possession and Cost of the Certificates Redeemed by Applicant or included (County)</strong></td>
+<td class="text-right text-large"><strong>$659.83</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_DELTAX</td>
+<td width="100%"><strong>Total of Delinquent Taxes Paid by Tax Deed Applicant</strong></td>
+<td class="text-right text-large"><strong>$0.00</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_CURTAX</td>
+<td width="100%"><strong>Total of Current Taxes Paid by Tax Deed Applicant</strong></td>
+<td class="text-right text-large"><strong>$303.75</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_TITLEFEE</td>
+<td width="100%"><strong>Ownership and Encumbrance Report Fee</strong></td>
+<td class="text-right text-large"><strong>$250.00</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_APPFEE</td>
+<td width="100%"><strong>Tax Deed Application Fee</strong></td>
+<td class="text-right text-large"><strong>$175.00</strong></td>
+</tr>
+<tr>
+<td>TC_INT</td>
+<td width="100%"><strong>Total Interest Accrued by Tax Collector Pursuant to Section 197.542 F.S.</strong></td>
+<td class="text-right text-large"><strong>$49.49</strong></td>
+</tr>
+<tr>
+<td>CCSF</td>
+<td width="100%"><strong>Clerk of Court - Statutory Fee</strong></td>
+<td class="text-right text-large"><strong>$120.00</strong></td>
+</tr>
+<tr>
+<td>NOA_REC_FEE</td>
+<td width="100%"><strong>Clerk of Court - NOA Recording Fee</strong></td>
+<td class="text-right text-large"><strong>$17.00</strong></td>
+</tr>
+<tr>
+<td>CC_MF</td>
+<td width="100%"><strong>Clerk of Court - Mailing Cost</strong></td>
+<td class="text-right text-large"><strong>$67.32</strong></td>
+</tr>
+<tr>
+<td>CC_EAF</td>
+<td width="100%"><strong>Electronic Auction Fee</strong></td>
+<td class="text-right text-large"><strong>$220.00</strong></td>
+</tr>
+<tr>
+<td>CCAC</td>
+<td width="100%"><strong>Weekly Eagle</strong></td>
+<td class="text-right text-large"><strong>$124.00</strong></td>
+</tr>
+<tr>
+<td>SF</td>
+<td width="100%"><strong>Brevard County Sheriff</strong></td>
+<td class="text-right text-large"><strong>$40.00</strong></td>
+</tr>
+<tr>
+<td>PBRF</td>
+<td width="100%"><strong>Recording Proof of Publishing Fee</strong></td>
+<td class="text-right text-large"><strong>$20.00</strong></td>
+</tr>
+<tr>
+<td>CC_INT</td>
+<td width="100%"><strong>Interest Computed by Clerk of Court Pursuant to Section 197.542 F.S</strong></td>
+<td class="text-right text-large"><strong>$184.48</strong></td>
+</tr>
+<tr>
+<td>DOC_PREP</td>
+<td width="100%"><strong>Clerk of Court - Document Preparation Fee</strong></td>
+<td class="text-right text-large"><strong>$7.00</strong></td>
+</tr>
+<tr>
+<td>REDEMPTION_REC_FEE</td>
+<td width="100%"><strong>Clerk of Court - NOA Recording Release Fee</strong></td>
+<td class="text-right text-large"><strong>$10.00</strong></td>
+</tr>
+<tr>
+<td>TDA_REDEMPTIONFEE</td>
+<td width="100%"><strong>Redemption Fee</strong></td>
+<td class="text-right text-large"><strong>$6.25</strong></td>
+</tr>
+<tr>
+<td>BIDDER_DEPOSIT_FUNDS</td>
+<td width="100%"><strong>Bidder Deposit (Funds)</strong></td>
+<td class="text-right text-large"><strong>($1,250.00)</strong></td>
+</tr>
+</table>
+</div>
+<div class="modal-footer">
+<button class="btn popup-print" data-type="redemption" data-caseid="82077" data-parcel="2823886"><i class="icon icon-print"></i> Print</button>
+<button class="btn" data-dismiss="modal">Close</button>
+</div>
+</div>
+</td>
+<td width="34%" class="text-center link" data-info-popup="infoOpeningBid" data-toggle="tooltip" data-placement="bottom" data-original-title="Click for a breakdown of calculations<div class='muted text-small'>(info will open in a seperate window)</div>">
+<strong>Opening Bid</strong>:
+<span class="information-box-labels">
+<span class="text-large">$1,293.43</span>
+<i class="icon-info-sign"></i>
+</span>
+<div id="infoOpeningBid" class="hide">
+<div class="modal-header">
+<span class="pull-right link" data-dismiss="modal"><i class="icon-white icon-remove"></i></span>
+Opening Bid Calculations
+</div>
+<div class="modal-body modal-body-condensed">
+<table class="table">
+<tr>
+<td>TDA_TC_CERTTOT</td>
+<td width="100%"><strong>Total of all Certificates in Applicant's Possession and Cost of the Certificates Redeemed by Applicant or included (County)</strong></td>
+<td class="text-right text-large"><strong>$659.83</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_DELTAX</td>
+<td width="100%"><strong>Total of Delinquent Taxes Paid by Tax Deed Applicant</strong></td>
+<td class="text-right text-large"><strong>$0.00</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_CURTAX</td>
+<td width="100%"><strong>Total of Current Taxes Paid by Tax Deed Applicant</strong></td>
+<td class="text-right text-large"><strong>$303.75</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_TITLEFEE</td>
+<td width="100%"><strong>Ownership and Encumbrance Report Fee</strong></td>
+<td class="text-right text-large"><strong>$250.00</strong></td>
+</tr>
+<tr>
+<td>TDA_TC_APPFEE</td>
+<td width="100%"><strong>Tax Deed Application Fee</strong></td>
+<td class="text-right text-large"><strong>$175.00</strong></td>
+</tr>
+<tr>
+<td>TC_INT</td>
+<td width="100%"><strong>Total Interest Accrued by Tax Collector Pursuant to Section 197.542 F.S.</strong></td>
+<td class="text-right text-large"><strong>$49.49</strong></td>
+</tr>
+<tr>
+<td>CCSF</td>
+<td width="100%"><strong>Clerk of Court - Statutory Fee</strong></td>
+<td class="text-right text-large"><strong>$120.00</strong></td>
+</tr>
+<tr>
+<td>NOA_REC_FEE</td>
+<td width="100%"><strong>Clerk of Court - NOA Recording Fee</strong></td>
+<td class="text-right text-large"><strong>$17.00</strong></td>
+</tr>
+<tr>
+<td>CC_MF</td>
+<td width="100%"><strong>Clerk of Court - Mailing Cost</strong></td>
+<td class="text-right text-large"><strong>$67.32</strong></td>
+</tr>
+<tr>
+<td>CC_EAF</td>
+<td width="100%"><strong>Electronic Auction Fee</strong></td>
+<td class="text-right text-large"><strong>$220.00</strong></td>
+</tr>
+<tr>
+<td>CCAC</td>
+<td width="100%"><strong>Weekly Eagle</strong></td>
+<td class="text-right text-large"><strong>$124.00</strong></td>
+</tr>
+<tr>
+<td>SF</td>
+<td width="100%"><strong>Brevard County Sheriff</strong></td>
+<td class="text-right text-large"><strong>$40.00</strong></td>
+</tr>
+<tr>
+<td>PBRF</td>
+<td width="100%"><strong>Recording Proof of Publishing Fee</strong></td>
+<td class="text-right text-large"><strong>$20.00</strong></td>
+</tr>
+<tr>
+<td>CC_INT</td>
+<td width="100%"><strong>Interest Computed by Clerk of Court Pursuant to Section 197.542 F.S</strong></td>
+<td class="text-right text-large"><strong>$184.48</strong></td>
+</tr>
+<tr>
+<td>OHAVHP</td>
+<td width="100%"><strong>One Half Assessed Value Homestead pursuant s. 197.502 F.S.</strong></td>
+<td class="text-right text-large"><strong>$0.00</strong></td>
+</tr>
+<tr>
+<td>ADT</td>
+<td width="100%"><strong>Additional Delinquent Taxes</strong></td>
+<td class="text-right text-large"><strong>$312.56</strong></td>
+</tr>
+<tr>
+<td>BIDDER_DEPOSIT_FUNDS</td>
+<td width="100%"><strong>Bidder Deposit (Funds)</strong></td>
+<td class="text-right text-large"><strong>($1,250.00)</strong></td>
+</tr>
+</table>
+</div>
+<div class="modal-footer">
+<button class="btn popup-print" data-type="opening" data-caseid="82077" data-parcel="2823886"><i class="icon icon-print"></i> Print</button>
+<button class="btn" data-dismiss="modal">Close</button>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="publicSection" class="row-spacer">
+<div class="public-tabs">
+<input type="hidden" name="caseID" id="caseID" value="82077">
+<a href="javascript:void(0)" class="public-tab active" data-handler="dspCaseSummary" data-pagenumber="1" data-control="">Summary</a>
+<a href="javascript:void(0)" class="public-tab " data-handler="dspCaseParties" data-pagenumber="1" data-control="">Parties</a>
+<a href="javascript:void(0)" class="public-tab " data-handler="dspNotifications" data-pagenumber="1" data-control="">Notifications</a>
+<a href="javascript:void(0)" class="public-tab " data-handler="dspFees" data-pagenumber="1" data-control="">Fees</a>
+<a href="javascript:void(0)" class="public-tab " data-handler="dspCaseDocuments" data-pagenumber="1" data-control="">Documents</a>
+<a href="javascript:void(0)" class="public-tab " data-handler="dspCheckRequests" data-pagenumber="1" data-control="">Check Requests</a>
+<a href="javascript:void(0)" class="public-tab " data-handler="dspDisbursements" data-pagenumber="1" data-control="">Disbursements</a>
+</div>
+<div class="public-tabs-container">
+<div class="" id="caseSummary">
+<div class="public-titles"><h1>Case Summary</h1></div>
+<div class="toggle-container" id="summarySummary">
+<table class="table no-borders toggle-container-content">
+<tr>
+<td width="150" class="text-right"><strong>App Receive Date</strong></td>
+<td>June 17, 2025</td>
+</tr>
+<tr>
+<td class="text-right"><strong>Sale Date</strong></td>
+<td>
+January 15, 2026
+</td>
+</tr>
+<tr>
+<td width="100" class="text-right"><strong>Publish Date(s)</strong></td>
+<td>
+1 - October 16, 2025<br/>
+2 - October 23, 2025<br/>
+3 - October 30, 2025<br/>
+4 - November 6, 2025
+</td>
+</tr>
+<tr>
+<td class="text-right"><strong>Property Address</strong></td>
+<td>
+2600 RACE ST<br />
+MELBOURNE, FL 32901
+</td>
+</tr>
+<tr>
+<td width="100" class="text-right"><strong>Homestead</strong></td>
+<td>
+No
+</td>
+</tr>
+<tr>
+<td width="100" class="text-right"><strong>Legal Description</strong></td>
+<td>
+HOPKINS PLAT LOT 1 BLK 10 EX RD R/W GEO Number 28 3710-FJ-10-1
+</td>
+</tr>
+</table>
+</div>
+</div></div>
+</div>
+</div></div>
+<div class="site-footer public">
+&copy;Copyright 2012-2026 - Real<strong>TDM</strong> is powered by Realauction.com
+<span>
+<img src="includes/images/global/realtdm-logo-publicHeader.png" />
+REAL<strong>TDM</strong>
+</span>
+</div>
+</body>
+<script src="includes/javascript/jquery.js"></script>
+<script src="includes/javascript/jquery-ui-1.10.3.custom.min.js"></script>
+<script src="includes/javascript/bootstrap.min.js"></script>
+<script src="includes/javascript/bootstrap-select.min.js"></script>
+<script src="includes/javascript/main.js?v=1.0.68.001"></script>
+<script src="includes/javascript/public/public.js?v=1.0.68.001"></script>
+</html>
